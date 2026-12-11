@@ -1,0 +1,12 @@
+# Python cache files (created automatically, not needed)
+__pycache__/
+
+# Jupyter notebook auto-save copies
+.ipynb_checkpoints/
+
+# VS Code settings (personal to your laptop)
+.vscode/
+
+# Big data and model files (too large for GitHub)
+data/raw/
+models/
