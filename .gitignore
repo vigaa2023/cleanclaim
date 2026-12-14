@@ -12,3 +12,6 @@ data/raw/
 models/
 # Generated training data (recreate with src/make_training_data.py)
 data/processed/
+
+# pytest's automatic cache
+.pytest_cache/
