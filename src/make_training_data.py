@@ -9,6 +9,7 @@ from load_icd10 import load_icd10_codes
 from load_index import load_index_terms
 
 OUTPUT_FILE = "data/processed/training_pairs.csv"
+TEST_FILE = "data/test_set/labels.csv"
 
 # Matches ", unspecified" at the very END of a description
 UNSPECIFIED = re.compile(r",\s*unspecified$", re.IGNORECASE)
@@ -72,10 +73,31 @@ if __name__ == "__main__":
         wrong = siblings.sample(min(2, len(siblings)), random_state=42)
         add_examples(rows, term["term"], code_row, wrong)
 
+    # Type D: hard negatives - other codes that CONTAIN the term but add extra detail
+    # e.g. "Pharyngitis" vs "Gonococcal pharyngitis" -> no
+    lower_descriptions = codes["description"].str.lower()
+    short_terms = load_index_terms()
+    short_terms = short_terms[~short_terms["term"].str.contains(" ")]
+
+    for _, term in short_terms.iterrows():
+        if term["code"] not in code_lookup:
+            continue
+
+        contains_term = lower_descriptions.str.contains(term["term"].lower(), regex=False)
+        hard = codes[contains_term & (codes["code_dotted"] != term["code"])].head(5)
+        for _, wrong_row in hard.iterrows():
+            add_row(rows, term["term"], wrong_row, "no")
+
     pairs = pd.DataFrame(rows).drop_duplicates()
+
+    # Avoid data leakage: remove any example that uses a test-set diagnosis
+    test_terms = pd.read_csv(TEST_FILE)["diagnosis_item"].str.lower()
+    in_test = pairs["documentation"].str.lower().isin(test_terms)
+    print("Removed (overlap with test set):", in_test.sum())
+    pairs = pairs[~in_test]
     pairs.to_csv(OUTPUT_FILE, index=False)
 
     print("Training pairs:", len(pairs))
     print(pairs["supported"].value_counts())
     print()
-    print(pairs[pairs["documentation"].isin(["Syncope", "Pharyngitis"])].to_string(index=False))
+    print(pairs[pairs["documentation"].isin(["Laryngitis", "Gastritis"])].to_string(index=False))
