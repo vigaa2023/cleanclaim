@@ -1,11 +1,12 @@
 # make_training_data.py
-# Builds training examples for the model from the ICD-10-CM code list.
+# Builds training examples for the model from the ICD-10-CM code list and Index.
 # Each example: documentation text + a code + is the code supported? (yes/no)
 
 import re
 import pandas as pd
 
 from load_icd10 import load_icd10_codes
+from load_index import load_index_terms
 
 OUTPUT_FILE = "data/processed/training_pairs.csv"
 
@@ -21,6 +22,13 @@ def add_row(rows, documentation, code_row, supported):
         "code_description": code_row["description"],
         "supported": supported,
     })
+
+
+def add_examples(rows, text, code_row, wrong):
+    """Add one 'yes' example and a 'no' example for each wrong code."""
+    add_row(rows, text, code_row, "yes")
+    for _, wrong_row in wrong.iterrows():
+        add_row(rows, text, wrong_row, "no")
 
 
 if __name__ == "__main__":
@@ -42,23 +50,32 @@ if __name__ == "__main__":
             siblings = group[group["code"] != code_row["code"]]
             wrong = siblings.sample(min(2, len(siblings)), random_state=42)
 
-            # Type A: the note says exactly what the code says -> yes
+            # Type A: the note says exactly what the code says
             text = code_row["description"]
-            add_row(rows, text, code_row, "yes")
-            for _, wrong_row in wrong.iterrows():
-                add_row(rows, text, wrong_row, "no")
+            add_examples(rows, text, code_row, wrong)
 
             # Type B: "Allergic rhinitis, unspecified" -> note just says "Allergic rhinitis"
             if UNSPECIFIED.search(text):
-                short_text = UNSPECIFIED.sub("", text)
-                add_row(rows, short_text, code_row, "yes")
-                for _, wrong_row in wrong.iterrows():
-                    add_row(rows, short_text, wrong_row, "no")
+                add_examples(rows, UNSPECIFIED.sub("", text), code_row, wrong)
 
-    pairs = pd.DataFrame(rows)
+    # Type C: words coders look up in the ICD-10-CM Index, e.g. "Syncope" -> R55
+    code_lookup = {row["code_dotted"]: row for _, row in codes.iterrows()}
+    groups = {category: group for category, group in codes.groupby("category")}
+
+    for _, term in load_index_terms().iterrows():
+        if term["code"] not in code_lookup:
+            continue  # skip codes we don't use (e.g. injury codes)
+
+        code_row = code_lookup[term["code"]]
+        group = groups[code_row["category"]]
+        siblings = group[group["code"] != code_row["code"]]
+        wrong = siblings.sample(min(2, len(siblings)), random_state=42)
+        add_examples(rows, term["term"], code_row, wrong)
+
+    pairs = pd.DataFrame(rows).drop_duplicates()
     pairs.to_csv(OUTPUT_FILE, index=False)
 
     print("Training pairs:", len(pairs))
     print(pairs["supported"].value_counts())
     print()
-    print(pairs.sample(8, random_state=1).to_string(index=False))
+    print(pairs[pairs["documentation"].isin(["Syncope", "Pharyngitis"])].to_string(index=False))
