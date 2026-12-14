@@ -1,0 +1,168 @@
+note_id,specialty,diagnosis_item,code,code_description,supported,reason
+43,Urology,Radiation cystitis,N30.40,Irradiation cystitis without hematuria,yes,"Hematuria not documented, so ""without hematuria"""
+43,Urology,Radiation cystitis,N30.41,Irradiation cystitis with hematuria,no,Hematuria not documented
+118,Urology,Dehydration,E86.0,Dehydration,yes,Dehydration documented
+118,Urology,Dehydration,P74.1,Dehydration of newborn,no,"Patient is 82, not a newborn"
+118,Urology,Retention,R33.0,Drug induced retention of urine,no,No drug cause documented
+118,Urology,Retention,R33.8,Other retention of urine,no,No specific other type documented
+118,Urology,Retention,R33.9,"Retention of urine, unspecified",yes,"Urinary retention, no further detail"
+118,Urology,Hyperlipidemia,E78.2,Mixed hyperlipidemia,no,"""Mixed"" not documented"
+118,Urology,Hyperlipidemia,E78.49,Other hyperlipidemia,no,No specific other type documented
+118,Urology,Hyperlipidemia,E78.5,"Hyperlipidemia, unspecified",yes,"Hyperlipidemia, no further detail"
+118,Urology,Parkinson's,G20.A1,"Parkinson's disease without dyskinesia, without mention of fluctuations",yes,No dyskinesia or fluctuations mentioned
+118,Urology,Parkinson's,G20.A2,"Parkinson's disease without dyskinesia, with fluctuations",no,Fluctuations not documented
+118,Urology,Parkinson's,G20.B1,"Parkinson's disease with dyskinesia, without mention of fluctuations",no,Dyskinesia not documented
+118,Urology,Parkinson's,G20.B2,"Parkinson's disease with dyskinesia, with fluctuations",no,Dyskinesia and fluctuations not documented
+250,Surgery,Chronic obstructive pulmonary disease,J44.0,Chronic obstructive pulmonary disease with (acute) lower respiratory infection,no,No lower respiratory infection documented
+250,Surgery,Chronic obstructive pulmonary disease,J44.1,Chronic obstructive pulmonary disease with (acute) exacerbation,no,No exacerbation documented
+250,Surgery,Chronic obstructive pulmonary disease,J44.89,Other specified chronic obstructive pulmonary disease,no,No specific other type documented
+250,Surgery,Chronic obstructive pulmonary disease,J44.9,"Chronic obstructive pulmonary disease, unspecified",yes,"COPD, no further detail"
+271,Surgery,Tonsillitis,B00.2,Herpesviral gingivostomatitis and pharyngotonsillitis,no,Herpesviral infection not documented
+271,Surgery,Tonsillitis,J03.00,"Acute streptococcal tonsillitis, unspecified",no,Strep not documented
+271,Surgery,Tonsillitis,J03.01,Acute recurrent streptococcal tonsillitis,no,Strep and recurrence not documented
+271,Surgery,Tonsillitis,J03.80,Acute tonsillitis due to other specified organisms,no,No organism documented
+271,Surgery,Tonsillitis,J03.81,Acute recurrent tonsillitis due to other specified organisms,no,No organism or recurrence documented
+271,Surgery,Tonsillitis,J03.90,"Acute tonsillitis, unspecified",yes,"Tonsillitis NOS indexes to acute tonsillitis, unspecified; no organism, recurrence or chronicity documented"
+271,Surgery,Tonsillitis,J03.91,"Acute recurrent tonsillitis, unspecified",no,Recurrence not documented
+271,Surgery,Tonsillitis,J35.01,Chronic tonsillitis,no,"""Chronic"" not documented"
+271,Surgery,Tonsillitis,J35.03,Chronic tonsillitis and adenoiditis,no,Chronic and adenoiditis not documented
+286,Surgery,Hyperkalemia,E87.5,Hyperkalemia,yes,Hyperkalemia documented (potassium 7)
+286,Surgery,Hyperkalemia,P74.31,Hyperkalemia of newborn,no,"Patient is 81, not a newborn"
+568,Surgery,Low back pain,M54.50,"Low back pain, unspecified",yes,"Low back pain, no further detail"
+568,Surgery,Low back pain,M54.51,Vertebrogenic low back pain,no,"""Vertebrogenic"" not documented"
+568,Surgery,Low back pain,M54.59,Other low back pain,no,No specific other type documented
+577,Surgery,Multiparity,O09.40,"Supervision of pregnancy with grand multiparity, unspecified trimester",no,Grand multiparity means 5+ births; patient is G3 P2
+577,Surgery,Multiparity,O09.41,"Supervision of pregnancy with grand multiparity, first trimester",no,Grand multiparity means 5+ births; patient is G3 P2
+577,Surgery,Multiparity,O09.42,"Supervision of pregnancy with grand multiparity, second trimester",no,Grand multiparity means 5+ births; patient is G3 P2
+577,Surgery,Multiparity,O09.43,"Supervision of pregnancy with grand multiparity, third trimester",no,Grand multiparity means 5+ births; patient is G3 P2
+577,Surgery,Multiparity,Z64.1,Problems related to multiparity,unsure,"Multiparity documented, but Z64.1 is a psychosocial-problem code; unclear fit in a delivery encounter"
+606,Surgery,Lateral epicondylitis,M77.10,"Lateral epicondylitis, unspecified elbow",yes,No side (right/left) documented
+606,Surgery,Lateral epicondylitis,M77.11,"Lateral epicondylitis, right elbow",no,Right side not documented
+606,Surgery,Lateral epicondylitis,M77.12,"Lateral epicondylitis, left elbow",no,Left side not documented
+644,Surgery,Acute cholecystitis,K80.00,Calculus of gallbladder with acute cholecystitis without obstruction,yes,Op note documents gallbladder stones with acute cholecystitis; no obstruction mentioned
+644,Surgery,Acute cholecystitis,K80.01,Calculus of gallbladder with acute cholecystitis with obstruction,no,Obstruction not documented
+644,Surgery,Acute cholecystitis,K80.42,Calculus of bile duct with acute cholecystitis without obstruction,no,Bile duct stones not documented
+644,Surgery,Acute cholecystitis,K80.43,Calculus of bile duct with acute cholecystitis with obstruction,no,Bile duct stones not documented
+644,Surgery,Acute cholecystitis,K80.62,Calculus of gallbladder and bile duct with acute cholecystitis without obstruction,no,Bile duct stones not documented
+644,Surgery,Acute cholecystitis,K80.63,Calculus of gallbladder and bile duct with acute cholecystitis with obstruction,no,Bile duct stones not documented
+644,Surgery,Acute cholecystitis,K81.0,Acute cholecystitis,no,"Stones were found, so cholecystitis is coded with calculus (K80)"
+644,Surgery,Acute cholecystitis,K81.2,Acute cholecystitis with chronic cholecystitis,no,Chronic cholecystitis not documented
+770,Surgery,Feeding disorder,F98.29,Other feeding disorders of infancy and early childhood,no,Behavioural feeding disorder not documented
+770,Surgery,Feeding disorder,R63.31,"Pediatric feeding disorder, acute",unsure,"Infant is 6 weeks old, but ""acute"" is not documented"
+770,Surgery,Feeding disorder,R63.32,"Pediatric feeding disorder, chronic",no,"""Chronic"" not documented"
+799,Surgery,Acute respiratory failure,J96.00,"Acute respiratory failure, unspecified whether with hypoxia or hypercapnia",no,"Hypoxemia IS documented, so not ""unspecified"""
+799,Surgery,Acute respiratory failure,J96.01,Acute respiratory failure with hypoxia,yes,Acute respiratory failure plus documented hypoxemia
+799,Surgery,Acute respiratory failure,J96.02,Acute respiratory failure with hypercapnia,no,Hypercapnia not documented
+893,Surgery,Subglottic stenosis,J95.5,Postprocedural subglottic stenosis,no,Not documented as a complication of a procedure; correct code (J38.6) is not in this list
+893,Surgery,Subglottic stenosis,Q31.1,Congenital subglottic stenosis,no,Congenital not documented; correct code (J38.6) is not in this list
+1027,Surgery,Cleft soft palate,Q35.3,Cleft soft palate,yes,Cleft soft palate only
+1027,Surgery,Cleft soft palate,Q35.5,Cleft hard palate with cleft soft palate,no,Cleft lip / hard palate not documented
+1027,Surgery,Cleft soft palate,Q37.2,Cleft soft palate with bilateral cleft lip,no,Cleft lip / hard palate not documented
+1027,Surgery,Cleft soft palate,Q37.3,Cleft soft palate with unilateral cleft lip,no,Cleft lip / hard palate not documented
+1046,Surgery,Cholelithiasis,K80.80,Other cholelithiasis without obstruction,no,Patient has cholecystitis with stones (K80.1-); correct code not in this list
+1046,Surgery,Cholelithiasis,K80.81,Other cholelithiasis with obstruction,no,Patient has cholecystitis with stones (K80.1-); correct code not in this list
+1046,Surgery,Cholelithiasis,K91.86,Retained cholelithiasis following cholecystectomy,no,Not a retained stone after previous cholecystectomy
+1303,SOAP / Chart / Progress Notes,Aortic stenosis,I06.0,Rheumatic aortic stenosis,no,Rheumatic/congenital/subaortic not documented; correct code (I35.0) is not in this list
+1303,SOAP / Chart / Progress Notes,Aortic stenosis,I06.2,Rheumatic aortic stenosis with insufficiency,no,Rheumatic/congenital/subaortic not documented; correct code (I35.0) is not in this list
+1303,SOAP / Chart / Progress Notes,Aortic stenosis,Q24.4,Congenital subaortic stenosis,no,Rheumatic/congenital/subaortic not documented; correct code (I35.0) is not in this list
+1303,SOAP / Chart / Progress Notes,Aortic stenosis,Q25.3,Supravalvular aortic stenosis,no,Rheumatic/congenital/subaortic not documented; correct code (I35.0) is not in this list
+1305,SOAP / Chart / Progress Notes,Pleural effusion,J90,"Pleural effusion, not elsewhere classified",yes,"Pleural effusion, cause not specified"
+1305,SOAP / Chart / Progress Notes,Pleural effusion,J91.0,Malignant pleural effusion,no,"Malignancy not confirmed (""lung mass"" only)"
+1305,SOAP / Chart / Progress Notes,Pleural effusion,J91.8,Pleural effusion in other conditions classified elsewhere,no,Effusion not linked to a specific condition
+1325,SOAP / Chart / Progress Notes,Hypercholesterolemia,E78.00,"Pure hypercholesterolemia, unspecified",yes,"Hypercholesterolemia, no further detail"
+1325,SOAP / Chart / Progress Notes,Hypercholesterolemia,E78.010,Homozygous familial hypercholesterolemia [HoFH],no,Familial type not documented
+1325,SOAP / Chart / Progress Notes,Hypercholesterolemia,E78.011,Heterozygous familial hypercholesterolemia [HeFH],no,Familial type not documented
+1325,SOAP / Chart / Progress Notes,Hypercholesterolemia,E78.019,"Familial hypercholesterolemia, unspecified",no,Familial type not documented
+1325,SOAP / Chart / Progress Notes,Hypercholesterolemia,Z83.42,Family history of familial hypercholesterolemia,no,Family history not documented
+1366,SOAP / Chart / Progress Notes,Hyperlipidemia,E78.2,Mixed hyperlipidemia,no,"""Mixed"" not documented"
+1366,SOAP / Chart / Progress Notes,Hyperlipidemia,E78.49,Other hyperlipidemia,no,No specific other type documented
+1366,SOAP / Chart / Progress Notes,Hyperlipidemia,E78.5,"Hyperlipidemia, unspecified",yes,"Hyperlipidemia, no further detail"
+1381,SOAP / Chart / Progress Notes,Tobacco abuse,Z71.6,Tobacco abuse counseling,no,Counseling not documented; correct code (Z72.0 / F17.2-) is not in this list
+1381,SOAP / Chart / Progress Notes,Tobacco abuse,Z81.2,Family history of tobacco abuse and dependence,no,Family history not documented
+1422,SOAP / Chart / Progress Notes,Hyperlipidemia,E78.2,Mixed hyperlipidemia,no,"""Mixed"" not documented"
+1422,SOAP / Chart / Progress Notes,Hyperlipidemia,E78.49,Other hyperlipidemia,no,No specific other type documented
+1422,SOAP / Chart / Progress Notes,Hyperlipidemia,E78.5,"Hyperlipidemia, unspecified",yes,"Hyperlipidemia, no further detail"
+1550,Radiology,Hyperlipidemia,E78.2,Mixed hyperlipidemia,no,"""Mixed"" not documented"
+1550,Radiology,Hyperlipidemia,E78.49,Other hyperlipidemia,no,No specific other type documented
+1550,Radiology,Hyperlipidemia,E78.5,"Hyperlipidemia, unspecified",yes,"Hyperlipidemia, no further detail"
+3108,Hospice - Palliative Care,Psychosocial,Z65.8,Other specified problems related to psychosocial circumstances,unsure,"""Psychosocial"" heading with discouragement/coping; too vague to code confidently"
+3108,Hospice - Palliative Care,Psychosocial,Z65.9,Problem related to unspecified psychosocial circumstances,unsure,"""Psychosocial"" heading with discouragement/coping; too vague to code confidently"
+3109,Hospice - Palliative Care,Psychosocial,Z65.8,Other specified problems related to psychosocial circumstances,unsure,"""Psychosocial"" heading with discouragement/coping; too vague to code confidently"
+3109,Hospice - Palliative Care,Psychosocial,Z65.9,Problem related to unspecified psychosocial circumstances,unsure,"""Psychosocial"" heading with discouragement/coping; too vague to code confidently"
+3290,General Medicine,Hyperglycemia,E08.65,Diabetes mellitus due to underlying condition with hyperglycemia,no,Diabetes not documented
+3290,General Medicine,Hyperglycemia,E09.65,Drug or chemical induced diabetes mellitus with hyperglycemia,no,Diabetes not documented
+3290,General Medicine,Hyperglycemia,E10.65,Type 1 diabetes mellitus with hyperglycemia,no,Diabetes not documented
+3290,General Medicine,Hyperglycemia,E11.65,Type 2 diabetes mellitus with hyperglycemia,no,Diabetes not documented
+3290,General Medicine,Hyperglycemia,E13.65,Other specified diabetes mellitus with hyperglycemia,no,Diabetes not documented
+3290,General Medicine,Hyperglycemia,R73.9,"Hyperglycemia, unspecified",yes,Hyperglycemia; doctor states it is unknown whether patient is diabetic
+3290,General Medicine,Renal failure,O03.32,Renal failure following incomplete spontaneous abortion,no,Pregnancy/newborn codes do not fit an 85-year-old; correct code is not in this list
+3290,General Medicine,Renal failure,O03.82,Renal failure following complete or unspecified spontaneous abortion,no,Pregnancy/newborn codes do not fit an 85-year-old; correct code is not in this list
+3290,General Medicine,Renal failure,O04.82,Renal failure following (induced) termination of pregnancy,no,Pregnancy/newborn codes do not fit an 85-year-old; correct code is not in this list
+3290,General Medicine,Renal failure,O07.32,Renal failure following failed attempted termination of pregnancy,no,Pregnancy/newborn codes do not fit an 85-year-old; correct code is not in this list
+3290,General Medicine,Renal failure,O08.4,Renal failure following ectopic and molar pregnancy,no,Pregnancy/newborn codes do not fit an 85-year-old; correct code is not in this list
+3290,General Medicine,Renal failure,P96.0,Congenital renal failure,no,Pregnancy/newborn codes do not fit an 85-year-old; correct code is not in this list
+3291,General Medicine,Dehydration,E86.0,Dehydration,yes,Dehydration documented
+3291,General Medicine,Dehydration,P74.1,Dehydration of newborn,no,Patient is not a newborn
+3338,General Medicine,Heparin-induced thrombocytopenia,D75.821,Non-immune heparin-induced thrombocytopenia,no,Immune/non-immune/other type not documented
+3338,General Medicine,Heparin-induced thrombocytopenia,D75.822,Immune-mediated heparin-induced thrombocytopenia,no,Immune/non-immune/other type not documented
+3338,General Medicine,Heparin-induced thrombocytopenia,D75.828,Other heparin-induced thrombocytopenia syndrome,no,Immune/non-immune/other type not documented
+3338,General Medicine,Heparin-induced thrombocytopenia,D75.829,"Heparin-induced thrombocytopenia, unspecified",yes,"HIT documented, type not specified"
+3338,General Medicine,Hyperlipidemia,E78.2,Mixed hyperlipidemia,no,"""Mixed"" not documented"
+3338,General Medicine,Hyperlipidemia,E78.49,Other hyperlipidemia,no,No specific other type documented
+3338,General Medicine,Hyperlipidemia,E78.5,"Hyperlipidemia, unspecified",yes,"Hyperlipidemia, no further detail"
+3341,General Medicine,Pharyngitis,A50.03,Early congenital syphilitic pharyngitis,no,Organism / other type not documented
+3341,General Medicine,Pharyngitis,A54.5,Gonococcal pharyngitis,no,Organism / other type not documented
+3341,General Medicine,Pharyngitis,B08.5,Enteroviral vesicular pharyngitis,no,Organism / other type not documented
+3341,General Medicine,Pharyngitis,J00,Acute nasopharyngitis [common cold],no,Organism / other type not documented
+3341,General Medicine,Pharyngitis,J02.0,Streptococcal pharyngitis,no,Strep test was negative
+3341,General Medicine,Pharyngitis,J02.8,Acute pharyngitis due to other specified organisms,no,Organism / other type not documented
+3341,General Medicine,Pharyngitis,J02.9,"Acute pharyngitis, unspecified",yes,Pharyngitis NOS indexes to acute pharyngitis; strep test negative
+3341,General Medicine,Pharyngitis,J06.0,Acute laryngopharyngitis,no,Organism / other type not documented
+3341,General Medicine,Pharyngitis,J31.1,Chronic nasopharyngitis,no,"""Chronic"" not documented"
+3341,General Medicine,Pharyngitis,J31.2,Chronic pharyngitis,no,"""Chronic"" not documented"
+3349,General Medicine,Hypercholesterolemia,E78.00,"Pure hypercholesterolemia, unspecified",yes,"Hypercholesterolemia, no further detail"
+3349,General Medicine,Hypercholesterolemia,E78.010,Homozygous familial hypercholesterolemia [HoFH],no,Familial type not documented
+3349,General Medicine,Hypercholesterolemia,E78.011,Heterozygous familial hypercholesterolemia [HeFH],no,Familial type not documented
+3349,General Medicine,Hypercholesterolemia,E78.019,"Familial hypercholesterolemia, unspecified",no,Familial type not documented
+3349,General Medicine,Hypercholesterolemia,Z83.42,Family history of familial hypercholesterolemia,no,Family history not documented
+3349,General Medicine,Hypothyroidism,E02,Subclinical iodine-deficiency hypothyroidism,no,Familial type not documented
+3349,General Medicine,Hypothyroidism,E03.0,Congenital hypothyroidism with diffuse goiter,no,Familial type not documented
+3349,General Medicine,Hypothyroidism,E03.1,Congenital hypothyroidism without goiter,no,Familial type not documented
+3349,General Medicine,Hypothyroidism,E03.2,Hypothyroidism due to medicaments and other exogenous substances,no,Familial type not documented
+3349,General Medicine,Hypothyroidism,E03.3,Postinfectious hypothyroidism,no,Familial type not documented
+3349,General Medicine,Hypothyroidism,E03.8,Other specified hypothyroidism,no,Familial type not documented
+3349,General Medicine,Hypothyroidism,E03.9,"Hypothyroidism, unspecified",yes,"Hypothyroidism, no further detail"
+3349,General Medicine,Hypothyroidism,E89.0,Postprocedural hypothyroidism,no,No thyroid surgery/procedure documented
+3358,General Medicine,Allergic rhinitis,J30.1,Allergic rhinitis due to pollen,unsure,"Plan mentions ""ragweed season"" (a pollen) but assessment does not state the allergen"
+3358,General Medicine,Allergic rhinitis,J30.2,Other seasonal allergic rhinitis,no,"Ragweed is a pollen, which has its own code (J30.1)"
+3358,General Medicine,Allergic rhinitis,J30.5,Allergic rhinitis due to food,no,"Food allergies (eggs, peanuts) listed, but rhinitis not linked to food"
+3358,General Medicine,Allergic rhinitis,J30.81,Allergic rhinitis due to animal (cat) (dog) hair and dander,no,Animal dander not documented
+3358,General Medicine,Allergic rhinitis,J30.89,Other allergic rhinitis,no,No other specific allergen documented
+3358,General Medicine,Allergic rhinitis,J30.9,"Allergic rhinitis, unspecified",unsure,"Assessment says only ""allergic rhinitis""; plan hints at ragweed pollen"
+3381,General Medicine,Hypothyroidism,E02,Subclinical iodine-deficiency hypothyroidism,no,Cause/type not documented
+3381,General Medicine,Hypothyroidism,E03.0,Congenital hypothyroidism with diffuse goiter,no,Cause/type not documented
+3381,General Medicine,Hypothyroidism,E03.1,Congenital hypothyroidism without goiter,no,Cause/type not documented
+3381,General Medicine,Hypothyroidism,E03.2,Hypothyroidism due to medicaments and other exogenous substances,no,Cause/type not documented
+3381,General Medicine,Hypothyroidism,E03.3,Postinfectious hypothyroidism,no,Cause/type not documented
+3381,General Medicine,Hypothyroidism,E03.8,Other specified hypothyroidism,no,Cause/type not documented
+3381,General Medicine,Hypothyroidism,E03.9,"Hypothyroidism, unspecified",yes,"Hypothyroidism, no further detail"
+3381,General Medicine,Hypothyroidism,E89.0,Postprocedural hypothyroidism,no,No thyroid surgery/procedure documented
+3381,General Medicine,Allergic rhinitis,J30.1,Allergic rhinitis due to pollen,no,Cause/type not documented
+3381,General Medicine,Allergic rhinitis,J30.2,Other seasonal allergic rhinitis,no,Cause/type not documented
+3381,General Medicine,Allergic rhinitis,J30.5,Allergic rhinitis due to food,no,Cause/type not documented
+3381,General Medicine,Allergic rhinitis,J30.81,Allergic rhinitis due to animal (cat) (dog) hair and dander,no,Cause/type not documented
+3381,General Medicine,Allergic rhinitis,J30.89,Other allergic rhinitis,no,Cause/type not documented
+3381,General Medicine,Allergic rhinitis,J30.9,"Allergic rhinitis, unspecified",yes,"Allergic rhinitis, no allergen documented"
+3421,General Medicine,Septic shock,R65.20,Severe sepsis without septic shock,no,Septic shock IS present
+3421,General Medicine,Septic shock,R65.21,Severe sepsis with septic shock,yes,Septic shock documented
+3421,General Medicine,Septic shock,T81.12XA,"Postprocedural septic shock, initial encounter",no,Not documented as following a procedure
+3421,General Medicine,Septic shock,T81.12XD,"Postprocedural septic shock, subsequent encounter",no,Not documented as following a procedure
+3421,General Medicine,Septic shock,T81.12XS,"Postprocedural septic shock, sequela",no,Not documented as following a procedure
+3459,General Medicine,Acute cystitis,N30.00,Acute cystitis without hematuria,yes,Hematuria not documented
+3459,General Medicine,Acute cystitis,N30.01,Acute cystitis with hematuria,no,Hematuria not documented
+3809,Emergency Room Reports,Syncope,G90.01,Carotid sinus syncope,no,Specific cause (carotid sinus/cough/heat) not documented
+3809,Emergency Room Reports,Syncope,R05.4,Cough syncope,no,Specific cause (carotid sinus/cough/heat) not documented
+3809,Emergency Room Reports,Syncope,R55,Syncope and collapse,yes,"Syncope, no cause documented"
+3809,Emergency Room Reports,Syncope,T67.1XXA,"Heat syncope, initial encounter",no,Specific cause (carotid sinus/cough/heat) not documented
+3809,Emergency Room Reports,Syncope,T67.1XXD,"Heat syncope, subsequent encounter",no,Specific cause (carotid sinus/cough/heat) not documented
+3809,Emergency Room Reports,Syncope,T67.1XXS,"Heat syncope, sequela",no,Specific cause (carotid sinus/cough/heat) not documented
