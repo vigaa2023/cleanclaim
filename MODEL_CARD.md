@@ -31,7 +31,7 @@ It is part of [CleanClaim](https://github.com/vigaa2023/cleanclaim), a learning 
 
 - **Base model:** [BiomedBERT](https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext) (MIT licence), pretrained on PubMed abstracts and PubMed Central full-text articles
 - **Task:** binary text-pair classification (documentation, code description) -> supported / not supported
-- **Labels:** `0` = not supported, `1` = supported
+- **Labels:** `0` = `not_supported`, `1` = `supported`
 - **Size:** about 110 million parameters
 - **Licence:** MIT
 - **Author:** Vigaa (BSc Computer Science student, University of West London)
@@ -109,7 +109,7 @@ Injury and external-cause codes (chapters S, T, V, W, X, Y; 48,648 codes, about 
 import torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
-model_id = "YOUR_HF_USERNAME/cleanclaim-code-support"
+model_id = "Vigaa2023/cleanclaim-code-support"
 tokenizer = AutoTokenizer.from_pretrained(model_id)
 model = AutoModelForSequenceClassification.from_pretrained(model_id)
 
