@@ -13,9 +13,9 @@ CleanClaim checks a clinical note and its codes before the claim is submitted:
 - **Denial risk score:** predicts how likely the claim is to be denied and explains the main reasons
 
 ## Status
-✅ Phase 0: project setup
-✅ Phase 1: data pipeline and labelled test set
-⏭️ Next: Phase 2, fine-tuning an open-source code support model
+- ✅ Phase 0: project setup
+- ✅ Phase 1: data pipeline and labelled test set
+- ⏭️ Next: Phase 2, fine-tuning an open-source code support model
 
 ## What's built so far
 | File | What it does |
