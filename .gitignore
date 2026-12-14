@@ -10,3 +10,5 @@ __pycache__/
 # Big data and model files (too large for GitHub)
 data/raw/
 models/
+# Generated training data (recreate with src/make_training_data.py)
+data/processed/
