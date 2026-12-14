@@ -1,6 +1,7 @@
 # rules.py
 # Checks the codes on a claim against official ICD-10-CM coding rules.
 
+from load_icd10 import load_icd10_codes
 from load_tabular import load_excludes1
 
 
@@ -55,8 +56,44 @@ def check_patient_fit(claim_codes, age, sex):
     return problems
 
 
+def check_specificity(claim_codes, codes):
+    """Flag "unspecified" codes: redundant ones, and ones where a more specific code exists."""
+    problems = []
+    descriptions = dict(zip(codes["code_dotted"], codes["description"]))
+
+    for code in claim_codes:
+        description = descriptions.get(code, "")
+        if ", unspecified" not in description.lower():
+            continue  # only check "unspecified" codes
+
+        category = code[:3]
+        base_text = description.lower().split(", unspecified")[0]  # e.g. "hyperlipidemia"
+
+        # 1. Redundant: a more specific code from the same category is already on the claim
+        same_category = [other for other in claim_codes if other != code and other[:3] == category]
+        if same_category:
+            problems.append({"code": code, "level": "ERROR",
+                             "problem": "Unspecified code coded together with a more specific code: "
+                                        + ", ".join(same_category)})
+            continue
+
+        # 2. Opportunity: more specific codes exist for the same condition
+        in_category = codes["code_dotted"].str[:3] == category
+        mentions_condition = codes["description"].str.lower().str.contains(base_text, regex=False)
+        options = codes[in_category & mentions_condition & (codes["code_dotted"] != code)]
+
+        if len(options) > 0:
+            problems.append({"code": code, "level": "INFO",
+                             "problem": f"'{description}' - {len(options)} more specific codes exist. "
+                                        "Could the documentation be more specific?",
+                             "options": options["code_dotted"].tolist()})
+
+    return problems
+
+
 if __name__ == "__main__":
     rules = load_excludes1()
+    codes = load_icd10_codes()
 
     print("=== Excludes1 checks ===")
     test_claims = {
@@ -90,4 +127,23 @@ if __name__ == "__main__":
             print("   OK - codes fit the patient")
         for problem in problems:
             print("  ", problem["level"] + ":", problem["code"], "->", problem["problem"])
+        print()
+
+    print("=== Specificity checks ===")
+    specificity_claims = {
+        "Strep pharyngitis + unspecified pharyngitis": ["J02.0", "J02.9"],
+        "Hyperlipidemia, unspecified": ["E78.5"],
+        "Allergic rhinitis, unspecified": ["J30.9"],
+        "Essential hypertension": ["I10"],
+    }
+
+    for name, claim_codes in specificity_claims.items():
+        print(name, claim_codes)
+        problems = check_specificity(claim_codes, codes)
+        if not problems:
+            print("   OK - no specificity issues")
+        for problem in problems:
+            print("  ", problem["level"] + ":", problem["code"], "->", problem["problem"])
+            if "options" in problem:
+                print("      Options:", ", ".join(problem["options"]))
         print()
