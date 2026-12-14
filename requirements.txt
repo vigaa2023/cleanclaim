@@ -3,3 +3,4 @@ requests
 jupyter
 ipykernel
 pytest
+scikit-learn
