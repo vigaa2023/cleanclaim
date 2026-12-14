@@ -153,6 +153,8 @@ Labels follow one rule: *does the documentation support this exact code?* Codes 
 - **ICD-10-CM 2027 Index and Tabular List:** [CMS](https://www.cms.gov/medicare/coding-billing/icd-10-codes) (public domain), used for training data and coding rules
 - **Clinical notes:** [MTSamples medical transcriptions](https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions) (Kaggle, CC0), originally from mtsamples.com. The raw notes are not included in this repository.
 - **Medicare FFS CERT data (2025 report):** [CMS data.cms.gov](https://data.cms.gov/provider-compliance/fee-for-service-error-rate-improper-payment/medicare-fee-for-service-comprehensive-error-rate-testing) (U.S. government work), downloaded from the [DataLumos archive](https://www.datalumos.org/datalumos/project/247059/version/V1/view) (ICPSR). The raw data is not included in this repository.
+  Citation: Centers for Medicare & Medicaid Services. *Medicare Fee-for-Service Comprehensive Error Rate Testing.* Ann Arbor, MI: ICPSR [distributor], 2026-03-21. https://doi.org/10.3886/E247059V1
+- CleanClaim is an independent project and is not affiliated with or endorsed by CMS or Medicare.
 
 No patient-identifiable data is used. CleanClaim checks ICD-10-CM diagnosis codes only. CPT procedure codes are licensed by the AMA: the risk model uses only the *type* of procedure code (CPT or a HCPCS Level II letter), never CPT descriptions.
 
