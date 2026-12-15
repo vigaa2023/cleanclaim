@@ -62,13 +62,14 @@ def format_report(result):
         "|---|---|---|---|---|",
     ]
     for r in result["support"]:
-    if not r["valid"]:
-        lines.append(f"| {r['code']} | *not a valid ICD-10-CM code* | ❌ | - | - |")
-    else:
-        verdict = "✅ Yes" if r["supported"] else "❌ No"
-        evidence = r["evidence"] if r["supported"] else "*no matching diagnosis*"
-        lines.append(f"| {r['code']} | {r['description']} | {verdict} "
-                        f"| {r['probability']:.2f} | {evidence} |")
+        if not r["valid"]:
+            lines.append(f"| {r['code']} | *not a valid ICD-10-CM code* | ❌ | - | - |")
+        else:
+            verdict = "✅ Yes" if r["supported"] else "❌ No"
+            evidence = r["evidence"] if r["supported"] else "*no matching diagnosis*"
+            lines.append(f"| {r['code']} | {r['description']} | {verdict} "
+                         f"| {r['probability']:.2f} | {evidence} |")
+
     lines += ["", "### Reasons"]
     lines += [f"- {reason}" for reason in risk["reasons"]] or ["- No problems found"]
 
