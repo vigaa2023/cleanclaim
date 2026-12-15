@@ -17,7 +17,8 @@ CleanClaim checks a clinical note and its codes before the claim is submitted:
 - **Coding rule checks:** checks codes against official ICD-10-CM rules (Excludes1 conflicts, age/sex fit, redundant or unspecified codes)
 - **Documentation gap finder:** flags unspecified diagnoses and drafts a neutral (non-leading) question for the doctor
 - **Claim risk score:** estimates how likely a claim is to fail payment review, learned from real Medicare review outcomes, and explains the main reasons
-- **Whole-note upload:** reads a PDF or text note, finds the diagnosis section and picks up any codes written in it
+- **Whole-note upload:** reads a PDF or text note (or just a list of diagnoses), finds the diagnosis section, the patient's age and sex, and any codes written in it
+- **Code suggestions:** suggests ICD-10-CM codes for each diagnosis (search, then ranking by the fine-tuned model) and shows where the claim's codes differ
 
 ## Status
 - ✅ Phase 0: project setup
@@ -25,13 +26,16 @@ CleanClaim checks a clinical note and its codes before the claim is submitted:
 - ✅ Phase 2: fine-tuned open-source code support model, [published on Hugging Face](https://huggingface.co/Vigaa2023/cleanclaim-code-support)
 - ✅ Phase 3: coding rule checks, doctor query generator and automated tests
 - ✅ Phase 4: claim risk score trained on real Medicare review data, with explanations
-- ✅ Phase 5: one pipeline for all checks, whole-note upload and a [live web demo](https://cleanclaim.streamlit.app)
+- ✅ Phase 5: one pipeline for all checks, whole-note upload, code suggestions and a [live web demo](https://cleanclaim.streamlit.app)
 
 ## How it works
 ```
-Clinical note (typed, pasted, PDF or TXT)
+Clinical note (PDF, TXT, pasted note or a list of diagnoses)
         │
-        ├─ note_reader.py      find the diagnosis section and any codes written in it
+        ├─ note_reader.py      find the diagnosis section, the patient's age and sex,
+        │                      and any codes written in the note
+        ├─ code_suggester.py   suggest a code for each diagnosis: word search over 74,879
+        │                      code descriptions → the fine-tuned model ranks the candidates
         │
         ├─ support_checker.py  split into diagnosis items → BiomedBERT checks each code
         │                      against each item → best match = evidence
@@ -117,8 +121,26 @@ The risk numbers are well calibrated: claims the model puts under 15% had errors
 
 Step 3 is a **designed rule, not learned from data**: CERT has no diagnosis codes, so it cannot measure how much each coding problem adds to the risk.
 
+## Code suggestions
+For each diagnosis, CleanClaim:
+1. **Searches** the 74,879 official code descriptions for the diagnosis's words. Rare words count more (IDF weighting), and a candidate must contain the diagnosis's most telling word, so "Lobar pneumonia, right lower lobe" cannot drift into a lung cancer code just because it shares "right lower lobe". Common abbreviations (HTN, DM2, HLD, COPD, CHF, UTI, GERD, CKD, AFib, BPH) are expanded first.
+2. **Ranks** up to 30 candidates with the fine-tuned model in one batch, and suggests the best one only if the model is at least 50% sure.
+
+| Diagnosis | Suggested | Probability |
+|---|---|---|
+| Type 2 diabetes mellitus with hyperglycemia | E11.65 | 1.00 |
+| HTN | I10 | 0.86 |
+| Hyperlipidemia | E78.5 | 1.00 |
+| Lobar pneumonia, right lower lobe | *no confident suggestion* | — |
+
+If the note already has codes, they go on the claim and CleanClaim shows its own suggestions next to them, with a **Differences** box for a coder to review.
+
 ## Web demo
-**[cleanclaim.streamlit.app](https://cleanclaim.streamlit.app)** (Streamlit Community Cloud, free). Type the diagnoses and codes, or upload a whole note (PDF or TXT), and get one report with the risk level, a code support table with evidence, the reasons and any questions for the doctor.
+**[cleanclaim.streamlit.app](https://cleanclaim.streamlit.app)** (Streamlit Community Cloud, free). Type the diagnoses and codes, or upload a note and let CleanClaim fill in the form, then get one report with the risk level, a code support table with evidence, the reasons and any questions for the doctor.
+
+**Try it yourself:** download the [fictional sample progress note](docs/Sample_Progress_Note_FICTIONAL.pdf) and upload it. It contains one deliberate coding mistake.
+
+![Uploading a note](docs/demo_note.png)
 
 Checks run on the live demo:
 
@@ -129,6 +151,8 @@ Checks run on the live demo:
 | Acute bronchitis | J20.9, J18.9 | J20.9 ✅ (1.00), pneumonia J18.9 ❌ (0.10) → HIGH |
 | HTN. DM2. (abbreviations) | I10, E11.9 | Both ✅ (0.86, 0.96): understood, with lower confidence than full words |
 | A whole note with "ASSESSMENT AND PLAN: 1. Acute bronchitis (J20.9) 2. Essential hypertension - I10" | found automatically | Section and both codes found; codes removed from the text before the model reads it |
+| A list of diagnoses only: "Essential hypertension", "Type 2 diabetes mellitus with hyperglycemia", "Acute bronchitis" | none given | Suggested I10, E11.65, J20.9 (all 1.00) and filled in the form |
+| The fictional PDF progress note, with E11.9 written for "diabetes with hyperglycemia" | read from the note | Age 71 / F filled in; E11.9 ❌ (0.03); "Differences" flags E11.9 vs the suggested E11.65 |
 
 A Gradio version (`app.py`) runs locally, and `deploy_space.py` with `space/` is ready for Hugging Face Spaces (Gradio Spaces currently need a paid plan).
 
@@ -158,12 +182,14 @@ A Gradio version (`app.py`) runs locally, and `deploy_space.py` with `space/` is
 | `src/explain_risk.py` | Explains each prediction (SHAP-style feature effects) |
 | `src/risk_score.py` | Combines the CERT risk model with CleanClaim's checks into one score with reasons |
 | `src/support_checker.py` | Runs the Hugging Face model item by item and keeps the best evidence |
-| `src/note_reader.py` | Reads PDF/TXT notes, finds the diagnosis section and extracts valid codes |
+| `src/note_reader.py` | Reads PDF/TXT notes: diagnosis section, valid codes, patient age and sex |
+| `src/code_suggester.py` | Suggests a code for each diagnosis (word search, then model ranking) |
 | `src/pipeline.py` | `analyze_claim()` runs every check; `format_report()` builds the Markdown report |
 | `src/app_data.py` | Exports the small data files the demo needs (`app_data/`) |
 | `demo/streamlit_app.py` | The live web demo (Streamlit) |
 | `app.py` | Gradio version of the demo (runs locally) |
 | `deploy_space.py`, `space/` | Ready-made Hugging Face Space deployment |
+| `docs/` | Screenshots and the fictional sample note |
 | `tests/test_rules.py` | 9 automated tests for the coding rules |
 | `tests/test_risk.py` | 7 automated tests for the risk score (16 tests in total) |
 | `notebooks/cleanclaim_train.ipynb` | Fine-tunes BiomedBERT on Google Colab (T4 GPU) |
@@ -190,7 +216,7 @@ Labels follow one rule: *does the documentation support this exact code?* Codes 
   Citation: Centers for Medicare & Medicaid Services. *Medicare Fee-for-Service Comprehensive Error Rate Testing.* Ann Arbor, MI: ICPSR [distributor], 2026-03-21. https://doi.org/10.3886/E247059V1
 - CleanClaim is an independent project and is not affiliated with or endorsed by CMS or Medicare.
 
-No patient-identifiable data is used. CleanClaim checks ICD-10-CM diagnosis codes only. CPT procedure codes are licensed by the AMA: the risk model uses only the *type* of procedure code (CPT or a HCPCS Level II letter), never CPT descriptions.
+No patient-identifiable data is used; the sample note in `docs/` is fictional. CleanClaim checks ICD-10-CM diagnosis codes only. CPT procedure codes are licensed by the AMA: the risk model uses only the *type* of procedure code (CPT or a HCPCS Level II letter), never CPT descriptions.
 
 ## How to run
 ```
@@ -213,6 +239,8 @@ python -m pytest
 # Phase 5
 python src/app_data.py                 # export the demo data
 python src/support_checker.py          # run the Hugging Face model locally
+python src/note_reader.py              # read a note: section, codes, age and sex
+python src/code_suggester.py           # suggest codes for a list of diagnoses
 python src/pipeline.py                 # full report in the terminal
 streamlit run demo/streamlit_app.py    # web demo (Streamlit)
 python app.py                          # web demo (Gradio)
@@ -226,15 +254,17 @@ Model training runs in `notebooks/cleanclaim_train.ipynb` on Google Colab (free 
 - Patient-fit rules are simplified versions of Medicare's age and sex edits.
 - The code support model reads one diagnosis item at a time. Items are split on numbering, semicolons, full stops and new lines, so unusual note layouts may be split badly.
 - Abbreviations (HTN, DM2) are understood, but with lower confidence than full words.
-- The whole-note reader needs a heading such as ASSESSMENT, IMPRESSION or DIAGNOSIS; scanned PDFs (images) cannot be read.
-- Diagnoses that are documented but missing from the claim (missed codes) are not detected yet.
+- The support model rejects some correct "unspecified organism" codes: "Lobar pneumonia, right lower lobe" vs J18.1 scores 0.00 (a false negative), so it is also never suggested.
+- Suggested codes are scored by the same model that checks support, so they always show as supported. The rule checks are independent, but a coder should review every suggestion.
+- The note reader needs a heading such as ASSESSMENT, IMPRESSION or DIAGNOSIS (otherwise it uses the whole text), finds age and sex only in common formats, and cannot read scanned PDFs (images).
 - CERT measures whether Medicare paid a claim **correctly**, which is not the same as an insurer **denying** it. It is used as the closest public substitute.
 - CERT samples some service types more than others, so the 18.2% error rate describes this sample, not all Medicare claims.
 - The risk model only knows the type of claim, so its predictive power is modest (AUC 0.643). The rule that combines it with CleanClaim's checks is designed, not learned.
 - The CERT data covers Medicare Fee-for-Service only, not private insurers or Medicare Advantage.
 
 ## Future work
-- **Missed-code detection:** flag diagnoses in the note that have no code on the claim
+- **Missed-code detection:** the suggester already finds a code for each diagnosis; next, flag documented diagnoses that are missing from the claim
+- Fix the "unspecified organism" false negatives with more training examples
 - Review of the test set by a certified medical coder
 - Train the support model on longer, multi-diagnosis documentation
 - More complete Medicare age and sex edits
