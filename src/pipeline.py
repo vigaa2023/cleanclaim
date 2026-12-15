@@ -58,15 +58,16 @@ def format_report(result):
         f"Similar Medicare claims had errors **{risk['base_risk']:.0%}** of the time.",
         "",
         "### Code support",
-        "| Code | Description | Supported? | Probability |",
-        "|---|---|---|---|",
+        "| Code | Description | Supported? | Probability | Evidence |",
+        "|---|---|---|---|---|",
     ]
     for r in result["support"]:
         if not r["valid"]:
-            lines.append(f"| {r['code']} | *not a valid ICD-10-CM code* | ❌ | - |")
+            lines.append(f"| {r['code']} | *not a valid ICD-10-CM code* | ❌ | - | - |")
         else:
             verdict = "✅ Yes" if r["supported"] else "❌ No"
-            lines.append(f"| {r['code']} | {r['description']} | {verdict} | {r['probability']:.2f} |")
+            lines.append(f"| {r['code']} | {r['description']} | {verdict} "
+                         f"| {r['probability']:.2f} | {r['evidence']} |")
 
     lines += ["", "### Reasons"]
     lines += [f"- {reason}" for reason in risk["reasons"]] or ["- No problems found"]
