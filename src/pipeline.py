@@ -41,10 +41,12 @@ def analyze_claim(documentation, codes_text, age, sex, claim_info, data, tokeniz
         risk["reasons"] = [f"ERROR: {code} - not a valid ICD-10-CM code" for code in invalid] \
                           + risk["reasons"]
 
-    # 3. Non-leading questions for the doctor, one per specificity opportunity
+        # 3. Non-leading questions for the doctor, one per specificity opportunity.
+    #    Only for SUPPORTED codes: never ask about a condition the doctor did not document.
+    supported_codes = [r["code"] for r in support if r["valid"] and r["supported"]]
     descriptions = dict(zip(data["codes"]["code_dotted"], data["codes"]["description"]))
     queries = [make_query(problem, descriptions)
-               for problem in check_specificity(valid_codes, data["codes"])
+               for problem in check_specificity(supported_codes, data["codes"])
                if problem["level"] == "INFO"]
 
     return {"codes": claim_codes, "support": support, "risk": risk, "queries": queries}
