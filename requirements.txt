@@ -4,3 +4,6 @@ jupyter
 ipykernel
 pytest
 scikit-learn
+torch
+transformers
+gradio
