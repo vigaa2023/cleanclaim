@@ -1,0 +1,4 @@
+torch
+transformers==5.27.1
+pandas
+scikit-learn==1.9.1

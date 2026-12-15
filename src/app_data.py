@@ -12,7 +12,8 @@ from load_tabular import load_excludes1
 from risk_score import load_risk_model
 from train_risk_model import CATEGORY_FEATURES
 
-APP_DATA = Path("app_data")
+# The app_data folder next to src/ (works from any folder, also on the cloud)
+APP_DATA = Path(__file__).resolve().parent.parent / "app_data"
 CODES_FILE = APP_DATA / "icd10_codes.csv"
 RULES_FILE = APP_DATA / "excludes1.csv"
 RISK_FILE = APP_DATA / "risk_model.joblib"
