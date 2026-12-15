@@ -7,3 +7,5 @@ scikit-learn
 torch
 transformers
 gradio
+streamlit
+pypdf
