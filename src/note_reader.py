@@ -20,6 +20,18 @@ DIAGNOSIS_HEADINGS = [
     "PREOPERATIVE DIAGNOSIS", "PREOPERATIVE DIAGNOSES",
 ]
 
+# The patient's age and sex, written in different ways:
+# "71-year-old woman", "23-year-old white female", "an 82-year-old gentleman"
+AGE_SEX_WORDS = re.compile(
+    r"\b(\d{1,3})[- ]?(?:year|yr)s?[- ]old\s+(?:[a-z]+\s+){0,2}?"
+    r"(woman|female|lady|girl|man|male|gentleman|boy)\b", re.IGNORECASE)
+# "Age / Sex: 71 / F"
+AGE_SEX_FIELD = re.compile(r"\bAge\s*/\s*Sex:?\s*(\d{1,3})\s*/?\s*([MF])\b", re.IGNORECASE)
+# "Age: 71" and "Sex: Female" (or "Gender: F")
+AGE_FIELD = re.compile(r"\bAge:\s*(\d{1,3})\b", re.IGNORECASE)
+SEX_FIELD = re.compile(r"\b(?:Sex|Gender):\s*(male|female|M|F)\b", re.IGNORECASE)
+FEMALE_WORDS = {"woman", "female", "lady", "girl", "f"}
+
 # Something that looks like an ICD-10-CM code, e.g. I10, E11.9, J20.9, S72.001A
 CODE_LIKE = re.compile(r"\b[A-Z][0-9][0-9A-Z](?:\.[0-9A-Z]{1,4})?\b")
 
@@ -74,13 +86,32 @@ def remove_codes(text, codes):
     return text.strip(" ,;-\n")
 
 
+def to_sex(word):
+    return "F" if word.lower() in FEMALE_WORDS else "M"
+
+
+def find_age_sex(note):
+    """Find the patient's age and sex in the note. Returns (age, sex); None if not found."""
+    for pattern in (AGE_SEX_FIELD, AGE_SEX_WORDS):
+        match = pattern.search(note)
+        if match:
+            return int(match.group(1)), to_sex(match.group(2))
+
+    age = AGE_FIELD.search(note)
+    sex = SEX_FIELD.search(note)
+    return (int(age.group(1)) if age else None,
+            to_sex(sex.group(1)) if sex else None)
+
+
 def extract_from_note(note, valid_codes):
-    """Everything the app needs: the diagnosis text and the codes found in it."""
+    """Everything the app needs: diagnosis text, codes, and the patient's age and sex."""
+    age, sex = find_age_sex(note)
     heading, section = find_diagnosis_section(note)
     if section is None:
-        return {"heading": None, "documentation": "", "codes": []}
+        section = note      # no headings, e.g. just a list of diagnoses: use all of it
     codes = find_codes(section, valid_codes)
-    return {"heading": heading, "documentation": remove_codes(section, codes), "codes": codes}
+    return {"heading": heading, "documentation": remove_codes(section, codes), "codes": codes,
+            "age": age, "sex": sex}
 
 
 if __name__ == "__main__":
@@ -104,5 +135,6 @@ SIGNED: Dr. Example
     result = extract_from_note(note, valid)
     print("Heading:", result["heading"])
     print("Codes found:", result["codes"])
+    print("Age:", result["age"], "| Sex:", result["sex"])
     print("Documentation for the model:")
     print(result["documentation"])

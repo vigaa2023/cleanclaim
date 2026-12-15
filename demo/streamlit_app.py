@@ -11,6 +11,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from app_data import load_app_data
+from code_suggester import suggest_codes
 from note_reader import extract_from_note, read_upload
 from pipeline import analyze_claim, format_report
 from support_checker import load_support_model
@@ -43,8 +44,8 @@ EXAMPLES = {
 }
 
 
-def fill_from_note(name, valid_codes):
-    """Button callback: read the note, find the diagnoses and codes, fill the form."""
+def fill_from_note(name, data, tokenizer, support_model, valid_codes):
+    """Button callback: read the note and fill the form (diagnoses, codes, age, sex)."""
     uploaded = st.session_state.get("note_file")
     if uploaded is not None:
         note = read_upload(uploaded.name, uploaded.getvalue())
@@ -52,24 +53,66 @@ def fill_from_note(name, valid_codes):
         note = st.session_state.get("note_text", "")
 
     if not note.strip():
-        st.session_state["note_message"] = ("warning", "Upload a file or paste a note first.")
+        st.session_state["note_summary"] = {"ok": False, "message": "Upload a file or paste a note first.",
+                                            "suggestions": [], "written": []}
         return
 
     result = extract_from_note(note, valid_codes)
-    if result["heading"] is None:
-        st.session_state["note_message"] = (
-            "warning", "No diagnosis section found (I looked for Assessment, Impression, "
-                       "Diagnosis...). Copy the diagnoses into the form below instead.")
-        return
+    suggestions = suggest_codes(result["documentation"], data["codes"], tokenizer, support_model)
+    suggested = [s["code"] for s in suggestions]
 
+    # 1. Diagnoses
     st.session_state[f"doc_{name}"] = result["documentation"]
-    message = f"Found the **{result['heading'].title()}** section"
+    if result["heading"]:
+        message = f"Found the **{result['heading'].title()}** section."
+    else:
+        message = "No section heading found, so the whole text was used as the diagnoses."
+
+    # 2. Codes: the ones written in the note if there are any, otherwise CleanClaim's suggestions
     if result["codes"]:
         st.session_state[f"codes_{name}"] = ", ".join(result["codes"])
-        message += f" and {len(result['codes'])} code(s): {', '.join(result['codes'])}."
+        message += f" Codes written in the note: {', '.join(result['codes'])}."
+    elif suggested:
+        st.session_state[f"codes_{name}"] = ", ".join(suggested)
+        message += f" No codes in the note, so CleanClaim suggested: {', '.join(suggested)}."
     else:
-        message += ". No codes are written in it, so type the claim's codes below."
-    st.session_state["note_message"] = ("success", message)
+        message += " No codes in the note and no confident suggestions: please type the codes."
+
+    # 3. Patient age and sex, if the note says them
+    if result["age"] is not None:
+        st.session_state[f"age_{name}"] = min(result["age"], 120)
+    if result["sex"] is not None:
+        st.session_state[f"sex_{name}"] = result["sex"]
+    if result["age"] is not None and result["sex"] is not None:
+        message += f" Patient: {result['age']}, {result['sex']}."
+    else:
+        message += " Age or sex not found, so check them below."
+
+    st.session_state["note_summary"] = {"ok": bool(result["heading"]), "message": message,
+                                        "suggestions": suggestions, "written": result["codes"]}
+
+
+def show_note_summary(summary):
+    """Show what was found in the note, and how CleanClaim's own coding compares."""
+    (st.success if summary["ok"] else st.warning)(summary["message"])
+    if not summary["suggestions"]:
+        return
+
+    lines = ["**CleanClaim's suggested codes**", "",
+             "| Diagnosis | Suggested code | Description | Probability |", "|---|---|---|---|"]
+    for s in summary["suggestions"]:
+        lines.append(f"| {s['item']} | {s['code']} | {s['description']} | {s['probability']:.2f} |")
+    st.markdown("\n".join(lines))
+
+    suggested = [s["code"] for s in summary["suggestions"]]
+    only_note = [c for c in summary["written"] if c not in suggested]
+    only_suggested = [c for c in suggested if c not in summary["written"]]
+    if summary["written"] and (only_note or only_suggested):
+        st.info(f"**Differences.** Only in the note: {', '.join(only_note) or 'none'}. "
+                f"Only suggested by CleanClaim: {', '.join(only_suggested) or 'none'}. "
+                "A coder should look at these.")
+    st.caption("Suggestions come from the same model that checks support, so suggested codes "
+               "will show as supported. They are a starting point for a coder, not final codes.")
 
 
 st.title("🩺 CleanClaim")
@@ -92,13 +135,13 @@ st.session_state.setdefault(f"age_{name}", example["age"])
 st.session_state.setdefault(f"sex_{name}", example["sex"])
 st.session_state.setdefault(f"provider_{name}", example["provider_type"])
 
-with st.expander("📄 Or start from a whole note (PDF, TXT or pasted text)"):
+with st.expander("📄 Or start from a note: upload a PDF/TXT, or paste a note or a list of diagnoses"):
     st.file_uploader("Upload a note", type=["pdf", "txt"], key="note_file")
     st.text_area("...or paste the whole note", key="note_text", height=150)
-    st.button("Find diagnoses and codes", on_click=fill_from_note, args=(name, valid_codes))
-    if "note_message" in st.session_state:
-        kind, text = st.session_state.pop("note_message")
-        (st.success if kind == "success" else st.warning)(text)
+    st.button("Fill in the form from this note", on_click=fill_from_note,
+              args=(name, data, tokenizer, support_model, valid_codes))
+    if "note_summary" in st.session_state:
+        show_note_summary(st.session_state["note_summary"])
 
 with st.form("claim"):
     documentation = st.text_area("Documentation (diagnoses from the note)", key=f"doc_{name}")
