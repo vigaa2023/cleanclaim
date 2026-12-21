@@ -28,8 +28,8 @@ QUERY_RULES = {
         },
         "options": ["Acute respiratory failure with hypoxia", "Acute respiratory failure with hypercapnia",
                     "Chronic respiratory failure", "Acute on chronic respiratory failure"],
-        "why": "J96.90 does not say acute or chronic; acute (J96.0-) and acute on chronic (J96.2-) "
-               "respiratory failure are MCCs.",
+        "why": "J96.90 is already an MCC, but unspecified respiratory failure is a frequent clinical "
+               "validation target; chronic respiratory failure (J96.1-) is only a CC.",
     },
     "Malnutrition": {
         "details": {"severity": r"\bmild\b|\bmoderate\b|\bsevere\b"},
@@ -55,8 +55,8 @@ QUERY_RULES = {
         "details": {"stage": r"stage\s*(?:[1-5]|3a|3b|i{1,3}|iv|v)\b|\besrd\b|end[- ]stage"},
         "options": ["Stage 1", "Stage 2", "Stage 3a", "Stage 3b", "Stage 4", "Stage 5",
                     "End-stage renal disease (ESRD)"],
-        "why": "N18.9 (unspecified) is not a CC; stage 4 and 5 (N18.4, N18.5) are CCs and ESRD (N18.6) "
-               "is an MCC. Stage 4 and higher also count for HCC risk adjustment.",
+        "why": "N18.9 (unspecified) is not a CC and has no HCC; stage 4 and 5 (N18.4, N18.5) are CCs, "
+               "ESRD (N18.6) is an MCC, and in V28 stage 3 and higher map to an HCC.",
     },
     "Pneumonia": {
         "details": {"organism": r"bacterial|viral|strep|pneumococcal|staph|mrsa|pseudomonas|klebsiella|"
@@ -64,16 +64,17 @@ QUERY_RULES = {
                                 r"gram[- ]negative|aspiration"},
         "options": ["Pneumonia due to a specific organism (please name it)", "Aspiration pneumonia",
                     "Viral pneumonia", "Organism unknown"],
-        "why": "J18.9 does not name an organism; pneumonia due to some organisms (e.g. Pseudomonas, "
-               "J15.1) or aspiration pneumonia (J69.0) is an MCC.",
+        "why": "J18.9 is already an MCC as a secondary diagnosis, but as the principal diagnosis the "
+               "organism decides the DRG family: aspiration (J69.0) or e.g. Pseudomonas (J15.1) group to "
+               "DRGs 177-179 instead of 193-195, and map to HCC282.",
     },
     "Depression": {
         "details": {"severity": r"\bmild\b|\bmoderate\b|\bsevere\b|remission|psychotic"},
         "options": ["Major depressive disorder, mild", "Major depressive disorder, moderate",
                     "Major depressive disorder, severe", "Major depressive disorder, in remission",
                     "Other depressive disorder (please specify)"],
-        "why": "F32.A (depression, unspecified) does not count for HCC risk adjustment; major depressive "
-               "disorder with a stated severity does.",
+        "why": "F32.A (depression, unspecified) has no HCC; major depressive disorder that is moderate or "
+               "severe (e.g. F32.1, F33.1) maps to HCC155, while mild (F32.0) does not.",
     },
     "Obesity": {
         "details": {"BMI": r"\bbmi\b|body mass index"},
