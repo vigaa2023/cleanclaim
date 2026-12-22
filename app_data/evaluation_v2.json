@@ -1,0 +1,40 @@
+{
+  "what_this_measures": "Every CleanClaim checker run end to end on fictional claims built from public MTSamples notes, each with one planted error (or none). The claims are built with CleanClaim's own note reader, so this does NOT measure how often the note reader itself is right: that needs an expert (see make_review_sheet.py).",
+  "test_claims": 300,
+  "planted_errors": 250,
+  "caught": 250,
+  "detection_rate": 1.0,
+  "detection_by_type": {
+    "Excludes1": {
+      "caught": 50,
+      "planted": 50,
+      "rate": 1.0
+    },
+    "Invalid code": {
+      "caught": 50,
+      "planted": 50,
+      "rate": 1.0
+    },
+    "Missed diagnosis": {
+      "caught": 50,
+      "planted": 50,
+      "rate": 1.0
+    },
+    "Not allowed as principal": {
+      "caught": 50,
+      "planted": 50,
+      "rate": 1.0
+    },
+    "Sex mismatch": {
+      "caught": 50,
+      "planted": 50,
+      "rate": 1.0
+    }
+  },
+  "clean_claims": 50,
+  "clean_claims_with_false_alarm": 0,
+  "false_alarm_rate": 0.0,
+  "clean_claims_with_documentation_findings": 33,
+  "missed_dx_dollars_planted": 13772.01,
+  "missed_dx_dollars_found": 13772.01
+}
