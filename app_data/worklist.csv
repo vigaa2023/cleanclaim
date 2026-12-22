@@ -1,0 +1,301 @@
+claim_id,specialty,age,sex,claim_codes,drg_now,drg_after_fixes,dollars_to_gain,dollars_at_risk,best_query_dollars,raf_change,findings,high,queries,coding_errors,missed_diagnoses,denial_risks,clean,first_action,planted_error,priority_dollars
+TC037,Surgery,46,F,I21.9,282,280,5981.04,0.0,0.0,0.239,2,1,0,0,1,0,False,Add the code: Stroke,Missed diagnosis,5981.04
+TC103,Surgery,72,M,I21.9,282,280,5981.04,0.0,0.0,0.239,2,1,0,0,1,0,False,Add the code: Stroke,Missed diagnosis,5981.04
+TC275,SOAP / Chart / Progress Notes,80,F,"A41.9, N39.0, I50.9, E11.9, I26.99, I25.10, N40.0",871,871,0.0,5413.34,0.0,0.0,7,2,1,1,0,1,False,Strengthen documentation: Sepsis,Sex mismatch,5413.34
+TC036,Urology,45,M,"A41.9, I21.9, I63.9",871,871,0.0,2196.84,0.0,0.0,3,1,0,0,0,1,True,Strengthen documentation: Sepsis,None,2196.84
+TC155,Neurology,69,M,"E11.9, I10, I25.10, K21.9, E66.9, G93.40, O26.90",638,638,0.0,1809.93,0.0,0.0,7,2,1,1,0,1,False,Strengthen documentation: Encephalopathy,Sex mismatch,1809.93
+TC049,General Medicine,45,M,E11.9,639,638,1809.93,0.0,0.0,0.0,2,1,0,0,1,0,False,Add the code: Urinary tract infection,Missed diagnosis,1809.93
+TC042,General Medicine,41,M,"J18.9, D64.9, F32.A, E46",194,194,0.0,1249.76,0.0,0.0,4,1,3,0,0,1,True,Strengthen documentation: Malnutrition,None,1249.76
+TC055,Gastroenterology,87,M,"J18.9, J44.9, I48.91, N17.9",194,194,0.0,1249.76,0.0,0.0,4,1,2,0,1,1,False,Strengthen documentation: Acute kidney injury,Missed diagnosis,1249.76
+TC166,Urology,66,M,"N17.9, E86.0, I10, T79.5XXA",682,682,0.0,863.53,0.0,0.0,4,2,1,1,0,1,False,Strengthen documentation: Acute kidney injury,Excludes1,863.53
+TC202,Discharge Summary,89,M,"I12.9, E03.9, N18.9, I25.10, D64.9, I15.0",,,0.0,0.0,0.0,0.0,8,3,2,3,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC008,Consult - History and Phy.,33,F,"E66.01, I82.409, J96.90, A41.9, I21, J18.9, E46",,,0.0,0.0,0.0,0.0,8,2,3,1,0,2,False,Strengthen documentation: Sepsis,Invalid code,0.0
+TC016,Surgery,88,M,"E66.01, E11.9, E08.00",,,0.0,0.0,0.0,0.0,5,2,0,2,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC022,SOAP / Chart / Progress Notes,72,F,"D64.9, N17.9, I10, K21.9, D46.0",,,0.0,0.0,0.0,0.0,5,2,2,1,0,1,False,Strengthen documentation: Acute kidney injury,Excludes1,0.0
+TC039,Discharge Summary,63,M,"Z79.899, J96.00, I10, E78.5",,,0.0,0.0,0.0,0.0,2,2,0,1,0,1,False,Strengthen documentation: Acute respiratory failure,Not allowed as principal,0.0
+TC040,Consult - History and Phy.,53,F,"E11.9, I63.9, K21.9, E08.00",637,637,0.0,0.0,0.0,0.0,5,2,0,2,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC076,Consult - History and Phy.,84,F,"E11.9, I10, E87.6, E87.1, E23.2",638,638,0.0,0.0,0.0,0.0,3,2,0,2,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC082,SOAP / Chart / Progress Notes,48,F,"F32.A, I10, F31.0",,,0.0,0.0,0.0,0.0,3,2,1,2,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC094,Urology,73,F,"I21.9, A41.9, I63.9, R78.81",280,280,0.0,0.0,0.0,0.0,5,2,0,1,0,1,False,Strengthen documentation: Sepsis,Excludes1,0.0
+TC100,Surgery,44,M,"L03.90, E11.9, E08.00",602,602,0.0,0.0,0.0,0.0,4,2,0,2,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC154,SOAP / Chart / Progress Notes,69,F,"I10, A41.9, R78.81",,,0.0,0.0,0.0,0.0,3,2,0,1,0,1,False,Strengthen documentation: Sepsis,Excludes1,0.0
+TC159,Surgery,53,F,"Z79.899, E46, I63.9, J96.90",,,0.0,0.0,0.0,0.0,5,2,2,1,0,1,False,Strengthen documentation: Malnutrition,Not allowed as principal,0.0
+TC160,Psychiatry / Psychology,48,F,"E11.9, K21.9, I10, F32.A, F03.90, E08.00",637,637,0.0,0.0,0.0,0.0,4,2,0,2,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC167,Urology,53,F,"A41.9, I82.409, N40.0",872,872,0.0,0.0,0.0,0.0,2,2,0,1,0,1,False,Strengthen documentation: Sepsis,Sex mismatch,0.0
+TC178,Psychiatry / Psychology,69,F,"F32.A, F03.90, I10, F31.0",,,0.0,0.0,0.0,0.0,2,2,0,2,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC232,SOAP / Chart / Progress Notes,34,F,"F32.A, I10, F31.0",,,0.0,0.0,0.0,0.0,3,2,1,2,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC238,General Medicine,84,F,"I10, I27.20, I48.91, K21.9, E87.6, D69.6, D89.0",,,0.0,0.0,0.0,0.0,2,2,0,2,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC268,General Medicine,54,F,"E11.9, I10, K21.9, E66.9, E08.00",637,637,0.0,0.0,0.0,0.0,6,2,1,2,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC280,General Medicine,45,M,"F32.A, I10, E66.9, F31.0",,,0.0,0.0,0.0,0.0,5,2,2,2,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC281,Surgery,85,F,"E46, E86.0, N40.0",,,0.0,0.0,0.0,0.0,4,2,1,1,0,1,False,Strengthen documentation: Malnutrition,Sex mismatch,0.0
+TC286,Letters,67,M,"I10, E66.9, E11.65, I25.10, E08.00",,,0.0,0.0,0.0,0.0,8,2,1,2,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC292,Surgery,65,M,"F32.A, I25.10, F31.0",,,0.0,0.0,0.0,0.0,5,2,1,2,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC298,General Medicine,69,F,"I10, I63.9, E03.9, E11.65, N39.0, E87.6, D69.6, I48.91, E78.5, F32.A, D89.0",,,0.0,0.0,0.0,0.0,7,2,1,2,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC002,General Medicine,42,F,"J45, N39.0",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC003,Radiology,52,F,"Z79.899, E11.9, E66.9",,,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC004,Nephrology,51,F,"N39.0, E86.0, E87.6, I10, K21.9, F32.A, E03.9, D64.9, T81.19XA",689,689,0.0,0.0,5413.34,0.0,5,1,2,1,0,0,False,Send query: Sepsis,Excludes1,0.0
+TC005,Radiology,42,M,"I25.10, I50.9, O26.90",,,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC009,Emergency Room Reports,40,M,"Z79.899, I25.10, I48.91, E11.9, I10, E66.9",,,0.0,0.0,0.0,0.0,6,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC010,Gastroenterology,56,M,"J44.9, E11.9, E78.5, I10, E75.00",191,191,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC011,Psychiatry / Psychology,60,M,"I48.91, I25.10, N17.9, J96.90, E11.9, O26.90",308,308,0.0,0.0,0.0,0.0,6,1,2,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC014,Psychiatry / Psychology,77,F,"F32, E11.9, I10, F03.90",,,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC015,General Medicine,74,F,"Z79.899, I10, D64.9, E87.5",,,0.0,0.0,0.0,0.0,2,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC017,Orthopedic,57,M,"I50.9, E11.9, O26.90",293,293,0.0,0.0,4946.31,0.0,3,1,1,1,0,0,False,Send query: Heart failure,Sex mismatch,0.0
+TC020,Orthopedic,51,F,"I82, F32.A, D64.9",,,0.0,0.0,0.0,0.0,3,1,2,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC021,Gastroenterology,78,F,"Z79.899, E78.5, I11.0, I50.9, E03.9",,,0.0,0.0,0.0,0.0,3,1,2,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC023,Neurology,62,F,"F32.A, E66.9, N40.0",,,0.0,0.0,0.0,0.0,4,1,2,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC026,General Medicine,68,F,"J18, E87.6, E87.1, F03.90, D64.9",194,194,0.0,0.0,1491.49,0.0,3,1,2,1,0,0,False,Send query: Sepsis,Invalid code,0.0
+TC027,Radiology,86,F,"Z79.899, E78.5, I10",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC028,General Medicine,76,F,"I10, I82.409, I82.4Z1",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC029,General Medicine,53,M,"I48.91, I50.9, O26.90",310,310,0.0,0.0,4195.08,0.0,2,1,1,1,0,0,False,Send query: Heart failure,Sex mismatch,0.0
+TC032,Cardiovascular / Pulmonary,80,F,"I50, I21.9",291,291,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC033,Emergency Room Reports,81,F,"Z79.899, I50.9, J18.9, I48.91, I25.10, J44.9",,,0.0,0.0,0.0,0.0,7,1,4,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC034,Radiology,85,M,"I25.10, I27.20, I27.83",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC035,Radiology,89,F,"F03.90, I63.9, N39.0, N40.0",,,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC038,Office Notes,57,F,"E11.9, I10, D64.9, E78",639,639,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC041,SOAP / Chart / Progress Notes,78,M,"E78.5, I10, O26.90",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC044,General Medicine,64,F,"E03, I10",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC045,Radiology,83,F,"Z79.899, E66.9, I48.91, I10, E03.9, E78.5",,,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC046,Endocrinology,55,F,"E03.9, J44.9, I10, E66.9, E00.0",,,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC047,Consult - History and Phy.,84,F,"I10, D64.9, I82.409, N40.0",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC050,Radiology,65,F,"D64, F03.90",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC051,Gastroenterology,48,F,"Z79.899, J45.909, I10, E66.01",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC052,Discharge Summary,53,F,"J44.9, I25.10, E11.9, D64.9, E87.6, D46.0",192,192,0.0,0.0,1351.11,0.0,6,1,1,1,0,0,False,Send query: Anemia,Excludes1,0.0
+TC053,Nephrology,55,F,"N39.0, I10, D64.9, N40.0",690,690,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC056,Radiology,63,M,"I26, I27.20",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC057,Neurology,58,M,"Z79.899, E11.9, J45.909, E78.5, I10",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC058,Consult - History and Phy.,72,F,"I48.91, I25.10, I63.9, E11.9, I10, E78.5, E75.00",308,308,0.0,0.0,0.0,0.0,5,1,0,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC059,Surgery,78,M,"I25.10, I27.20, O26.90",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC062,Surgery,64,F,"D64.9, N39",,,0.0,0.0,0.0,0.0,3,1,1,1,1,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC063,Urology,75,M,"Z79.899, N39.0, K21.9",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC064,ENT - Otolaryngology,83,M,"E66.01, L03.90, E66.2",,,0.0,0.0,0.0,0.0,5,1,1,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC065,Surgery,44,F,"E66.9, D64.9, N40.0",,,0.0,0.0,0.0,0.0,4,1,2,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC068,Consult - History and Phy.,62,F,"K21, J96.90, A41.9, I82.409, E11.9, E03.9, E66.01",,,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC069,General Medicine,76,F,"Z79.899, J18.9, E86.0, E87.6, F03.90, E03.9",,,0.0,0.0,0.0,0.0,3,1,2,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC070,Surgery,60,F,"J96.90, J44.1, I50.9, J80",,,0.0,0.0,0.0,0.0,3,1,2,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC071,Nephrology,69,M,"E87.6, N17.9, I10, E66.9, A41.9, O26.90",640,640,0.0,0.0,0.0,0.0,4,1,2,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC072,Discharge Summary,73,M,"J18.9, E11.65, J96.10, I48.91, I10, J96.00, E78.5, N17.9, J44.1",193,193,0.0,0.0,4447.78,0.0,4,1,2,0,0,1,True,Send query: Sepsis,None,0.0
+TC074,Surgery,72,M,"I25.10, E78, I10",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC075,General Medicine,80,M,"Z79.899, E11.9, I10",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC077,Discharge Summary,78,F,"J96.90, D64.9, J18.9, N40.0",,,0.0,0.0,0.0,0.0,4,1,3,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC080,SOAP / Chart / Progress Notes,89,F,"I10, F32",,,0.0,0.0,0.0,0.0,2,1,1,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC081,Hematology - Oncology,41,F,"Z79.899, D64.9, I48.91",,,0.0,0.0,0.0,0.0,2,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC083,Urology,59,M,"J45.909, K21.9, O26.90",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC086,General Medicine,53,M,"I25, E78.5, E03.9",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC087,Radiology,88,M,"Z79.899, E11.9, I10, I25.10, I63.9",,,0.0,0.0,0.0,0.0,5,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC088,General Medicine,48,F,"A41.9, E03.9, D64.9, I10, E00.0",872,872,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC089,General Medicine,57,F,"E11.65, I10, E66.01, N40.0",639,639,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC092,Neurology,76,F,"F03.90, I10, E66",,,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC093,Surgery,48,F,"Z79.899, I27.20, I48.91, I50.9, I25.10",,,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC095,SOAP / Chart / Progress Notes,78,F,"I10, I21.9, N40.0",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC098,Surgery,52,F,"K21, E66.01",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC099,General Medicine,77,M,"Z79.899, I10, E11.9, E78.5, I25.10",,,0.0,0.0,0.0,0.0,4,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC101,SOAP / Chart / Progress Notes,44,M,"E87.1, I82.409, O26.90",641,641,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC104,SOAP / Chart / Progress Notes,57,F,"F32, I10",,,0.0,0.0,0.0,0.0,2,1,1,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC105,General Medicine,88,F,"Z79.899, J44.9, I25.10, K21.9, I10, F32.A",,,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC106,Pediatrics - Neonatal,86,F,"J18.9, J45.909, J70.2",195,195,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC107,General Medicine,69,M,"I63.9, I48.91, E78.5, I10, E11.65, O26.90",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC110,SOAP / Chart / Progress Notes,55,F,"I10, I63, F32.A",,,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC111,Neurology,62,F,"Z79.899, E11.9, I10, I63.9, E66.9",,,0.0,0.0,0.0,0.0,5,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC112,SOAP / Chart / Progress Notes,46,M,"E11.22, N18.9, I12.9, E78.5, D64.9, E03.9, E00.0",639,639,0.0,0.0,1809.93,0.0,5,1,1,1,0,0,False,Send query: Anemia,Excludes1,0.0
+TC113,Surgery,79,M,"D64.9, I48.91, I25.10, E11.9, E78.5, I10, O26.90",,,0.0,0.0,0.0,0.0,6,1,1,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC116,Surgery,65,F,"E11, I11.0, I50.9",639,639,0.0,0.0,5309.25,0.0,3,1,1,1,0,0,False,Send query: Heart failure,Invalid code,0.0
+TC117,Radiology,64,M,"Z79.899, I25.10, F32.A",,,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC118,Hematology - Oncology,55,M,"D64.9, I82.409, D46.0",,,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC119,Gastroenterology,80,F,"I48.91, D64.9, J45.909, E11.9, E78.5, I10, E03.9, N40.0",310,310,0.0,0.0,1120.33,0.0,4,1,1,1,0,0,False,Send query: Anemia,Sex mismatch,0.0
+TC122,Neurology,58,M,"J18, N39.0",194,194,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC123,SOAP / Chart / Progress Notes,67,M,"Z79.899, N39.0, N17.9, E86.0, J18.9",,,0.0,0.0,0.0,0.0,6,1,2,1,0,1,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC124,SOAP / Chart / Progress Notes,57,F,"D64.9, I10, E66.9, I82.409, D46.0",,,0.0,0.0,0.0,0.0,5,1,2,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC125,Consult - History and Phy.,42,M,"E78.5, J45.909, O26.90",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC128,Gastroenterology,43,M,"K21, I10",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC129,Consult - History and Phy.,34,F,"Z79.899, I10, E66.9",,,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC130,Ophthalmology,66,F,"E78.5, I10, E03.9, E75.00",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC131,Sleep Medicine,43,M,"I10, E66.9, O26.90",,,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC134,Orthopedic,73,M,"I10, D64",,,0.0,0.0,0.0,0.0,5,1,4,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC135,General Medicine,56,F,"Z79.899, D64.9, I10, E87.5, E66.9, N39.0",,,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC136,Surgery,58,F,"J96.90, J18.9, A41.9, R78.81",,,0.0,0.0,0.0,0.0,4,1,2,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC137,Radiology,52,F,"I10, I48.91, N40.0",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC140,Surgery,56,F,"K21, E78.5, I10",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC141,Psychiatry / Psychology,82,F,"Z79.899, F32.A, I10, E78.5, I25.10, J44.9, E03.9",,,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC142,Bariatrics,43,M,"I82.409, I26.99, I27.81",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC143,Consult - History and Phy.,34,M,"L03.90, I10, D69.6, O26.90",603,603,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC146,Podiatry,51,M,"D64.9, E86.0, F05, E78, I10",,,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC147,General Medicine,44,M,"Z79.899, F03.90, F32.A, I10, I48.91, K21.9, E03.9, E11.9",,,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC148,Hematology - Oncology,36,M,"N17.9, I82.409, I26.99, E66.9, I82.4Z1",682,682,0.0,0.0,0.0,0.0,4,1,2,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC149,Cardiovascular / Pulmonary,82,M,"D64.9, I48.91, D69.6, O26.90",,,0.0,0.0,0.0,0.0,2,1,1,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC152,Radiology,55,F,"I10, E78.5, I25",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC153,Radiology,48,F,"Z79.899, I25.10, I11.0, I63.9, D64.9, I48.91, J44.9, I50.9, E66.9",,,0.0,0.0,0.0,0.0,8,1,3,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC158,Discharge Summary,49,M,"J44.9, I25.10, I11.0, I50.9, J18, J96.90, E66.9",190,190,0.0,0.0,0.0,0.0,8,1,4,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC161,Psychiatry / Psychology,28,F,"F32.A, N39.0, N40.0",,,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC164,Radiology,68,F,"I50, I25.10",293,293,0.0,0.0,4946.31,0.0,4,1,1,1,0,0,False,Send query: Heart failure,Invalid code,0.0
+TC165,Neurology,82,F,"Z79.899, J45.909, K21.9, E78.5, E66.9",,,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC170,General Medicine,77,F,"E11, E78.5, I10, E66.9",639,639,0.0,0.0,1809.93,0.0,4,1,1,1,0,0,False,Send query: Obesity,Invalid code,0.0
+TC171,Hematology - Oncology,77,F,"Z79.899, E78.5, I10",,,0.0,0.0,0.0,0.0,2,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC172,SOAP / Chart / Progress Notes,87,M,"I10, I25.10, E78.5, D64.9, E75.00",,,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC173,Nephrology,46,M,"E11.9, I10, I25.10, O26.90",639,639,0.0,0.0,1809.93,0.0,5,1,1,1,0,0,False,Send query: Acute kidney injury,Sex mismatch,0.0
+TC176,General Medicine,43,M,"I10, E11.649, E86",,,0.0,0.0,0.0,0.0,4,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC177,General Medicine,76,F,"Z79.899, I10, E03.9",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC182,Surgery,89,M,"E11.9, J18",639,639,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC183,Psychiatry / Psychology,45,F,"Z79.899, F32.A, E03.9",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC184,General Medicine,83,F,"I50.9, E03.9, I25.10, E87.6, E87.5, E00.0",293,293,0.0,0.0,4946.31,0.0,5,1,1,1,0,0,False,Send query: Heart failure,Excludes1,0.0
+TC185,SOAP / Chart / Progress Notes,70,F,"E11.9, E78.5, N40.0",639,639,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC188,General Medicine,60,M,"J45.909, I10, E11, E66.9",,,0.0,0.0,0.0,0.0,5,1,1,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC189,Consult - History and Phy.,55,F,"Z79.899, E78.5, I10, F32.A, E66.9",,,0.0,0.0,0.0,0.0,4,1,2,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC190,General Medicine,74,F,"I48.91, E03.9, N39.0, E66.9, I63.9, E11.649, E78.5, E75.00",308,308,0.0,0.0,5145.59,0.0,9,1,3,1,0,0,False,Send query: Sepsis,Excludes1,0.0
+TC191,Orthopedic,47,F,"K21.9, D64.9, I82.409, N40.0",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC194,Neurology,63,M,"F32.A, E11, E78.5, I25.10, I10, D64.9",,,0.0,0.0,0.0,0.0,7,1,2,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC195,Psychiatry / Psychology,60,F,"Z79.899, E11.9, K21.9",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC196,Neurology,82,M,"E03.9, I63.9, E00.0",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC197,Psychiatry / Psychology,33,F,"F32.A, F03.90, N40.0",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC199,Urology,50,M,A41.9,872,872,0.0,0.0,0.0,0.0,2,1,0,0,1,1,False,Strengthen documentation: Sepsis,Missed diagnosis,0.0
+TC200,SOAP / Chart / Progress Notes,66,F,"I10, E11.9, E78",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC201,General Medicine,53,F,"Z79.899, E11.9, E87.6, F32.A, I10, I21.9",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC203,Dermatology,25,F,"D64.9, J18.9, N40.0",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC206,General Medicine,51,F,"E66, L03.90",,,0.0,0.0,0.0,0.186,3,1,0,1,1,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC207,General Medicine,71,F,"Z79.899, J96.00, J44.9, I48.91, F32.A",,,0.0,0.0,0.0,0.0,3,1,2,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC208,General Medicine,64,M,"F32.A, I13.0, I50.9, D64.9, N18.9, D46.0",,,0.0,0.0,0.0,0.0,7,1,4,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC209,General Medicine,74,F,"J44.9, I10, D64.9, E87.1, N40.0",191,191,0.0,0.0,0.0,0.0,2,1,1,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC212,SOAP / Chart / Progress Notes,86,M,"D69, I48.91",,,0.0,0.0,0.0,0.0,2,1,0,1,1,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC213,Obstetrics / Gynecology,41,M,"Z79.899, F32.A, J18.9",,,0.0,0.0,0.0,0.0,3,1,2,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC214,Urology,65,M,"I82.409, I26.99, N39.0, D64.9, D46.0",,,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC215,Pediatrics - Neonatal,89,M,"J45.909, J18.9, O26.90",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC218,Orthopedic,83,F,"D64, E03.9",,,0.0,0.0,0.0,0.0,2,1,1,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC219,Hematology - Oncology,47,F,"Z79.899, F32.A, I10",,,0.0,0.0,0.0,0.0,2,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC220,Orthopedic,51,F,"E78.5, E03.9, K21.9, E75.00",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC221,General Medicine,81,F,"I63.9, I48.91, I10, K21.9, J96.90, I82.409, N40.0",,,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC224,General Medicine,72,F,"I10, E78.5, J18",,,0.0,0.0,0.0,0.0,3,1,2,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC225,Nephrology,66,M,"Z79.899, I25.10, E11.9, I10",,,0.0,0.0,0.0,0.0,5,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC226,Hematology - Oncology,80,M,"A41.9, I25.10, F03.90, R78.81",872,872,0.0,0.0,0.0,0.0,4,1,0,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC227,General Medicine,69,M,"J44.9, I25.10, E11.9, I10, O26.90",192,192,0.0,0.0,0.0,0.0,4,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC230,Neurology,40,M,"I63.9, E11, I10",,,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC231,Discharge Summary,67,M,"Z79.899, J44.9, I10",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC233,Surgery,84,F,"E11.9, I10, N40.0",639,639,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC236,Surgery,86,F,"I21.9, I25",282,282,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC237,Radiology,82,F,"Z79.899, I10, J44.9",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC239,Surgery,50,F,"I25.10, E78.5, I10, N40.0",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC242,Consult - History and Phy.,78,F,"I26.99, I48.91, I25.10, K21, I10, E78.5, E03.9",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC243,SOAP / Chart / Progress Notes,70,M,"Z79.899, E11.9, I63.9",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC244,SOAP / Chart / Progress Notes,75,M,"E86.0, I82.409, I82.4Z1",641,641,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC245,Consult - History and Phy.,63,M,"I50.9, I21.9, E78.5, O26.90",291,291,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC248,General Medicine,69,F,"I10, L03",,,0.0,0.0,0.0,0.0,2,1,1,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC249,Pediatrics - Neonatal,83,M,"Z79.899, A41.9, N39.0",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC250,Pediatrics - Neonatal,72,F,"A41.9, J18.9, R78.81",871,871,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC251,SOAP / Chart / Progress Notes,59,M,"L03.90, E78.5, I25.10, I10, O26.90",603,603,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC254,SOAP / Chart / Progress Notes,52,M,"I48, K21.9, I10, E87.6",310,310,0.0,0.0,0.0,0.0,2,1,1,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC255,Neurology,43,F,"Z79.899, E78.5, I10, E66.9, F32.A",,,0.0,0.0,0.0,0.0,4,1,2,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC256,SOAP / Chart / Progress Notes,42,M,"J44.9, J18.9, J70.2",190,190,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC257,Surgery,63,M,"E66.01, I25.10, E11.9, I10, O26.90",,,0.0,0.0,0.0,0.0,7,1,2,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC260,Neurology,55,M,"I25, E78.5, I10, E11.9",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC261,Radiology,49,M,"Z79.899, I48.91, E66.9",,,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC262,SOAP / Chart / Progress Notes,68,M,"D64.9, J44.9, D46.0",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC263,Neurology,54,M,"I10, I63.9, O26.90",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC266,Surgery,43,M,"E11, E78.5, I10",639,639,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC267,Emergency Room Reports,69,M,"Z79.899, K21.9, I63.9",,,0.0,0.0,0.0,0.0,3,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC269,Surgery,50,M,"I48.91, E78.5, O26.90",310,310,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC272,Consult - History and Phy.,52,M,"I21.9, E11, I10, I48.91, E78.5",282,282,0.0,0.0,1236.75,0.0,5,1,2,1,0,0,False,Send query: Acute kidney injury,Invalid code,0.0
+TC273,Consult - History and Phy.,64,M,"Z79.899, J44.1, I25.10",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC274,Orthopedic,87,F,"F03.90, E03.9, I82.409, E00.0",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Excludes1,Excludes1,0.0
+TC278,SOAP / Chart / Progress Notes,89,F,"I48, I63.9",308,308,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC279,Orthopedic,61,F,"Z79.899, I82.409, K21.9, I10, E03.9",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC284,SOAP / Chart / Progress Notes,56,F,"K21.9, E78, I10",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC285,Urology,48,M,"Z79.899, I25.10, E11.9, E78.5, I11.0, J18.9, I50.9, E86.0",,,0.0,0.0,0.0,0.0,7,1,2,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC287,Surgery,50,M,"I82.409, I26.99, O26.90",,,0.0,0.0,0.0,0.0,1,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC290,Emergency Room Reports,78,F,"I25.10, I10, D64.9, I48.91, K21, E78.5, E03.9, I26.99",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Invalid code,Invalid code,0.0
+TC291,General Medicine,61,F,"Z79.899, J45.909, E11.9, I10",,,0.0,0.0,0.0,0.0,3,1,0,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC293,Consult - History and Phy.,81,M,"I48.91, I25.10, I11.0, E78.5, I50.9, O26.90",310,310,0.0,0.0,4195.08,0.0,4,1,1,1,0,0,False,Send query: Heart failure,Sex mismatch,0.0
+TC296,General Medicine,43,F,"E11.22, I12.9, N18.9, E78.5, E66",639,639,0.0,0.0,1809.93,0.0,6,1,2,1,0,0,False,Send query: Chronic kidney disease,Invalid code,0.0
+TC297,General Medicine,56,M,"Z79.899, I63.9, I10, N39.0, E78.5",,,0.0,0.0,0.0,0.0,4,1,1,1,0,0,False,Fix before billing: Not allowed as principal,Not allowed as principal,0.0
+TC299,SOAP / Chart / Progress Notes,56,F,"E78.5, E11.9, N40.0",,,0.0,0.0,0.0,0.0,2,1,0,1,0,0,False,Fix before billing: Age / sex,Sex mismatch,0.0
+TC001,Psychiatry / Psychology,87,F,"F32.A, E11.9",,,0.0,0.0,0.0,0.0,3,0,1,0,1,0,False,Add the code: Hypertension,Missed diagnosis,0.0
+TC006,Orthopedic,45,F,"J45.909, E78.5",,,0.0,0.0,0.0,0.0,1,0,0,0,0,0,True,Review: Use additional code,None,0.0
+TC007,Radiology,45,M,"J44.9, I25.10",192,192,0.0,0.0,0.0,0.0,3,0,0,0,1,0,False,Add the code: Hypertension,Missed diagnosis,0.0
+TC012,SOAP / Chart / Progress Notes,54,F,"E78.5, I10",,,0.0,0.0,0.0,0.0,0,0,0,0,0,0,True,,None,0.0
+TC013,Surgery,50,M,J96.90,,,0.0,0.0,0.0,0.239,2,0,1,0,1,0,False,Add the code: Stroke,Missed diagnosis,0.0
+TC018,Surgery,54,F,"E11.9, I10, I82.409, J96.90",637,637,0.0,0.0,0.0,0.0,2,0,1,0,0,0,True,Send query: Respiratory failure (acuity not stated),None,0.0
+TC019,Consult - History and Phy.,78,F,"K21.9, E03.9, J18.9",,,0.0,0.0,0.0,0.0,3,0,2,0,1,0,False,Add the code: Depression,Missed diagnosis,0.0
+TC024,Consult - History and Phy.,81,F,"I25.10, I27.20, J44.9, E11.9, E78.5, I10, I82.409",,,0.0,0.0,0.0,0.0,3,0,0,0,0,0,True,Review: Use additional code,None,0.0
+TC025,SOAP / Chart / Progress Notes,68,M,I21.9,282,282,0.0,0.0,0.0,0.0,2,0,0,0,1,0,False,Add the code: Hyperlipidemia,Missed diagnosis,0.0
+TC030,Discharge Summary,45,F,"J96.00, I21.9, I11.0, I48.91, J44.1, I50.9, I25.10",,,0.0,0.0,0.0,0.0,5,0,1,0,0,1,True,Send query: Heart failure,None,0.0
+TC031,Consult - History and Phy.,51,F,E11.9,639,639,0.0,0.0,1809.93,0.0,3,0,1,0,1,0,False,Send query: Obesity,Missed diagnosis,0.0
+TC043,Surgery,50,F,I50.9,293,293,0.0,0.0,4946.31,0.0,2,0,1,0,1,0,False,Send query: Heart failure,Missed diagnosis,0.0
+TC048,Radiology,72,F,"I48.91, I63.9",308,308,0.0,0.0,0.0,0.0,1,0,0,0,0,0,True,Review: Use additional code,None,0.0
+TC054,SOAP / Chart / Progress Notes,62,F,"I10, E11.9",,,0.0,0.0,0.0,0.0,1,0,0,0,0,0,True,Review: Use additional code,None,0.0
+TC060,SOAP / Chart / Progress Notes,55,M,"D64.9, J44.9",,,0.0,0.0,0.0,0.0,0,0,0,0,0,0,True,,None,0.0
+TC061,Surgery,75,F,"J44.9, I10",192,192,0.0,0.0,0.0,0.166,1,0,0,0,1,0,False,Add the code: Diabetes (type not stated),Missed diagnosis,0.0
+TC066,Psychiatry / Psychology,53,F,"E66.9, F32.A, D64.9, K21.9",,,0.0,0.0,0.0,0.0,4,0,3,0,0,0,True,Send query: Anemia,None,0.0
+TC067,General Medicine,69,M,I10,,,0.0,0.0,0.0,0.0,1,0,0,0,1,0,False,Add the code: Hyperlipidemia,Missed diagnosis,0.0
+TC073,Radiology,72,M,I25.10,,,0.0,0.0,0.0,0.166,3,0,0,0,1,0,False,Add the code: Diabetes (type not stated),Missed diagnosis,0.0
+TC078,Surgery,86,F,"I48.91, E87.6",310,310,0.0,0.0,0.0,0.0,0,0,0,0,0,0,True,,None,0.0
+TC079,Bariatrics,56,F,"I10, E66.9",,,0.0,0.0,0.0,0.0,2,0,0,0,1,0,False,Add the code: Asthma,Missed diagnosis,0.0
+TC084,Sleep Medicine,55,M,"I10, E66.9",,,0.0,0.0,0.0,0.0,2,0,1,0,0,0,True,Send query: Obesity,None,0.0
+TC085,General Medicine,48,F,"N39.0, I10, E78.5, I21.9, E11.9",689,689,0.0,0.0,0.0,0.0,5,0,1,0,1,0,False,Add the code: Obesity,Missed diagnosis,0.0
+TC090,Psychiatry / Psychology,54,M,"G93.40, K21.9, I10",,,0.0,0.0,0.0,0.0,1,0,0,0,0,1,True,Strengthen documentation: Encephalopathy,None,0.0
+TC091,Consult - History and Phy.,74,F,"I48.91, F32.A, E78.5, I63.9, F03.90, I27.20",308,308,0.0,0.0,0.0,0.0,4,0,2,0,1,0,False,Add the code: Hypertension,Missed diagnosis,0.0
+TC096,SOAP / Chart / Progress Notes,55,F,"K21.9, J45.909, E03.9, F32.A",,,0.0,0.0,0.0,0.0,2,0,1,0,0,0,True,Send query: Depression,None,0.0
+TC097,Pediatrics - Neonatal,44,F,J45.909,,,0.0,0.0,0.0,0.0,2,0,0,0,1,0,False,Add the code: GERD,Missed diagnosis,0.0
+TC102,General Medicine,61,M,"E11.9, I10, E03.9, F32.A",639,639,0.0,0.0,1809.93,0.0,2,0,1,0,0,0,True,Send query: Depression,None,0.0
+TC108,Psychiatry / Psychology,37,M,"E11.9, E66.9",639,639,0.0,0.0,1809.93,0.0,3,0,1,0,0,0,True,Send query: Obesity,None,0.0
+TC109,SOAP / Chart / Progress Notes,41,M,"E11.9, F32.A",639,639,0.0,0.0,1809.93,0.0,3,0,1,0,1,0,False,Send query: Depression,Missed diagnosis,0.0
+TC114,Office Notes,86,M,"E11.9, I10",639,639,0.0,0.0,0.0,0.0,1,0,0,0,0,0,True,Review: Use additional code,None,0.0
+TC115,Emergency Room Reports,45,F,"I25.10, I10",,,0.0,0.0,0.0,0.0,3,0,0,0,1,0,False,Add the code: Hypothyroidism,Missed diagnosis,0.0
+TC120,Consult - History and Phy.,69,M,"I25.10, J18.9, J44.9, I10",,,0.0,0.0,0.0,0.0,3,0,1,0,0,0,True,Send query: Pneumonia,None,0.0
+TC121,Consult - History and Phy.,84,F,I10,,,0.0,0.0,0.0,0.0,1,0,0,0,1,0,False,Add the code: Hypothyroidism,Missed diagnosis,0.0
+TC126,SOAP / Chart / Progress Notes,43,M,"F03.90, I10, I48.91",,,0.0,0.0,0.0,0.0,0,0,0,0,0,0,True,,None,0.0
+TC127,General Medicine,77,F,"F03.90, D64.9, E03.9",,,0.0,0.0,0.0,0.0,2,0,1,0,1,0,False,Add the code: Asthma,Missed diagnosis,0.0
+TC132,Nephrology,47,M,"E11.9, N17.9, E87.5, I10",638,638,0.0,0.0,3499.33,0.0,3,0,2,0,0,0,True,Send query: Encephalopathy,None,0.0
+TC133,Pediatrics - Neonatal,64,M,J45.909,,,0.0,0.0,0.0,0.0,2,0,0,0,1,0,False,Code it: Diabetes (type not stated),Missed diagnosis,0.0
+TC138,General Medicine,35,F,"I25.10, I50.9",,,0.0,0.0,0.0,0.0,3,0,1,0,0,0,True,Send query: Heart failure,None,0.0
+TC139,Physical Medicine - Rehab,58,F,I10,,,0.0,0.0,0.0,0.0,2,0,1,0,1,0,False,Add the code: Obesity,Missed diagnosis,0.0
+TC144,General Medicine,43,F,"E11.9, I10, E66.9",639,639,0.0,0.0,1809.93,0.0,3,0,1,0,0,0,True,Send query: Obesity,None,0.0
+TC145,Emergency Room Reports,49,M,"J44.9, J18.9, I10, A41.9, I21.9",190,190,0.0,0.0,0.0,0.37,6,0,4,0,1,0,False,Add the code: Respiratory failure (acuity not stated),Missed diagnosis,0.0
+TC150,SOAP / Chart / Progress Notes,66,F,"E66.9, E11.9",,,0.0,0.0,0.0,0.0,3,0,1,0,0,0,True,Send query: Obesity,None,0.0
+TC151,General Medicine,56,M,"I48.91, I50.9",310,310,0.0,0.0,4195.08,0.0,2,0,1,0,1,0,False,Send query: Heart failure,Missed diagnosis,0.0
+TC156,General Medicine,71,M,"I48.91, K21.9, I10",310,,0.0,0.0,0.0,0.0,1,0,0,0,0,0,True,Replace the code: I48.91 -> I48.0,None,0.0
+TC157,Office Notes,78,F,"E78.5, I10",,,0.0,0.0,0.0,0.0,2,0,1,0,1,0,False,Add the code: Pneumonia,Missed diagnosis,0.0
+TC162,SOAP / Chart / Progress Notes,88,F,"F03.90, F32.A",,,0.0,0.0,0.0,0.0,1,0,1,0,0,0,True,Send query: Depression,None,0.0
+TC163,Office Notes,57,F,I10,,,0.0,0.0,0.0,0.186,1,0,0,0,1,0,False,Add the code: Morbid obesity,Missed diagnosis,0.0
+TC168,General Medicine,88,M,"J44.9, E11.9, I11.0, I50.9",192,192,0.0,0.0,3054.21,0.0,2,0,1,0,0,0,True,Send query: Heart failure,None,0.0
+TC169,Neurology,56,M,E11.9,639,639,0.0,0.0,0.0,0.0,2,0,0,0,1,0,False,Add the code: Hypothyroidism,Missed diagnosis,0.0
+TC174,Nephrology,53,F,"J45.909, I10",,,0.0,0.0,0.0,0.0,2,0,1,0,0,0,True,Send query: Acute kidney injury,None,0.0
+TC175,Radiology,72,F,"I25.10, I50.9",,,0.0,0.0,0.0,0.252,4,0,1,0,1,0,False,Add the code: Myocardial infarction,Missed diagnosis,0.0
+TC180,Ophthalmology,61,M,"F32.A, K21.9, E78.5, I10, E11.9",,,0.0,0.0,0.0,0.0,2,0,1,0,0,0,True,Send query: Depression,None,0.0
+TC181,Radiology,72,F,"E11.9, I25.10",639,639,0.0,0.0,0.0,0.0,4,0,0,0,1,0,False,Add the code: Hypertension,Missed diagnosis,0.0
+TC186,Surgery,58,M,"I21.9, I25.10",282,282,0.0,0.0,0.0,0.0,3,0,0,0,0,0,True,Review: Use additional code,None,0.0
+TC187,Consult - History and Phy.,77,F,"I25.10, E11.9, E78.5, I10, E66.9, I21.9",,,0.0,0.0,0.0,0.0,7,0,1,0,1,0,False,Add the code: GERD,Missed diagnosis,0.0
+TC192,Physical Medicine - Rehab,31,F,"J45.909, I10, E66.9",,,0.0,0.0,0.0,0.0,3,0,1,0,0,0,True,Send query: Obesity,None,0.0
+TC193,Psychiatry / Psychology,69,F,"E11.9, K21.9, E78.5, E03.9",639,639,0.0,0.0,1809.93,0.0,3,0,1,0,1,0,False,Send query: Obesity,Missed diagnosis,0.0
+TC198,Consult - History and Phy.,85,M,"F03.90, K21.9, I48.91, I50.9",,,0.0,0.0,0.0,0.0,1,0,1,0,0,0,True,Send query: Heart failure,None,0.0
+TC204,Consult - History and Phy.,54,F,"E78.5, I10, E66.9, I63.9, E11.649",,,0.0,0.0,0.0,0.0,5,0,1,0,0,0,True,Send query: Obesity,None,0.0
+TC205,General Medicine,86,F,"F03.90, I10, N39.0, I82.409",,,0.0,0.0,0.0,0.0,2,0,0,0,1,0,False,Add the code: Hyponatremia,Missed diagnosis,0.0
+TC210,Radiology,59,M,"E03.9, I10",,,0.0,0.0,0.0,0.0,0,0,0,0,0,0,True,,None,0.0
+TC211,Orthopedic,86,F,I10,,,0.0,0.0,0.0,0.0,1,0,0,0,1,0,False,Add the code: Hypothyroidism,Missed diagnosis,0.0
+TC216,Surgery,57,F,"I25.10, J44.1, I21.9",,,0.0,0.0,0.0,0.0,3,0,0,0,0,0,True,Review: Use additional code,None,0.0
+TC217,Physical Medicine - Rehab,54,M,"I63.9, I10",,,0.0,0.0,0.0,0.0,2,0,0,0,1,0,False,Code it: Diabetes (type not stated),Missed diagnosis,0.0
+TC222,Surgery,62,F,"I25.10, I50.9, E11.9, E66.01",,,0.0,0.0,0.0,0.0,6,0,2,0,0,0,True,Send query: Heart failure,None,0.0
+TC223,Pain Management,67,M,I10,,,0.0,0.0,0.0,0.0,1,0,0,0,1,0,False,Add the code: Hypothyroidism,Missed diagnosis,0.0
+TC228,SOAP / Chart / Progress Notes,38,F,"E11.9, E66.9",639,639,0.0,0.0,1809.93,0.0,3,0,1,0,0,0,True,Send query: Obesity,None,0.0
+TC229,Psychiatry / Psychology,45,M,E78.5,,,0.0,0.0,0.0,0.0,1,0,0,0,1,0,False,Add the code: Depression,Missed diagnosis,0.0
+TC234,General Medicine,82,F,"I10, E11.9",,,0.0,0.0,0.0,0.0,1,0,0,0,0,0,True,Review: Use additional code,None,0.0
+TC235,Obstetrics / Gynecology,79,F,"J45.909, F32.A",,,0.0,0.0,0.0,0.0,4,0,2,0,1,0,False,Add the code: Pneumonia,Missed diagnosis,0.0
+TC240,Orthopedic,83,M,"E11.9, E78.5, I10, F32.A",639,639,0.0,0.0,1809.93,0.0,2,0,1,0,0,0,True,Send query: Depression,None,0.0
+TC241,General Medicine,82,F,"E11.9, I10, F03.90",639,639,0.0,0.0,0.0,0.0,2,0,0,0,1,0,False,Add the code: Hyperlipidemia,Missed diagnosis,0.0
+TC246,Hematology - Oncology,53,F,"D69.6, J45.909",,,0.0,0.0,0.0,0.0,1,0,0,0,0,0,True,Review: Use additional code,None,0.0
+TC247,Radiology,67,F,E66.9,,,0.0,0.0,0.0,0.239,3,0,1,0,1,0,False,Add the code: Stroke,Missed diagnosis,0.0
+TC252,Surgery,45,M,"J18.9, E03.9, E66.9",195,195,0.0,0.0,1249.76,0.0,2,0,1,0,0,0,True,Send query: Obesity,None,0.0
+TC253,Pediatrics - Neonatal,83,F,"E16.2, D69.6",,,0.0,0.0,0.0,0.0,2,0,0,0,1,0,False,Add the code: Hypertension,Missed diagnosis,0.0
+TC258,Obstetrics / Gynecology,38,F,"E11.9, I10",639,639,0.0,0.0,0.0,0.0,1,0,0,0,0,0,True,Review: Use additional code,None,0.0
+TC259,General Medicine,80,F,"E11.9, E78.5, K21.9, I48.91, E66.9, J96.90, A41.9",637,637,0.0,0.0,0.0,0.0,6,0,2,0,1,1,False,Add the code: Hypertension,Missed diagnosis,0.0
+TC264,Emergency Room Reports,68,F,"I25.10, E78.5, I10, K21.9, J45.909, J18.9",,,0.0,0.0,0.0,0.0,4,0,1,0,0,0,True,Send query: Pneumonia,None,0.0
+TC265,Nephrology,77,M,"D69.6, E11.9, D64.9",,,0.0,0.0,0.0,0.36,5,0,3,0,1,0,False,Add the code: Heart failure,Missed diagnosis,0.0
+TC270,SOAP / Chart / Progress Notes,97,F,"J44.1, J18.9",190,190,0.0,0.0,0.0,0.0,1,0,1,0,0,0,True,Send query: Pneumonia,None,0.0
+TC271,Office Notes,66,M,"J18.9, I21.9, E11.9",193,193,0.0,0.0,0.0,0.299,4,0,1,0,1,0,False,Add the code: Atrial fibrillation,Missed diagnosis,0.0
+TC276,Obstetrics / Gynecology,68,F,"D64.9, E03.9",,,0.0,0.0,0.0,0.0,0,0,0,0,0,0,True,,None,0.0
+TC277,Orthopedic,53,F,I82.409,,,0.0,0.0,0.0,0.0,1,0,0,0,1,0,False,Add the code: Pulmonary embolism,Missed diagnosis,0.0
+TC282,SOAP / Chart / Progress Notes,61,M,"E11.9, E66.01, D64.9",639,639,0.0,0.0,1809.93,0.0,5,0,3,0,0,0,True,Send query: Anemia,None,0.0
+TC283,SOAP / Chart / Progress Notes,55,F,I48.91,310,310,0.0,0.0,0.0,0.0,1,0,0,0,1,0,False,Add the code: Hyperlipidemia,Missed diagnosis,0.0
+TC288,Consult - History and Phy.,86,F,"I48.91, I25.10, I50.9, F32.A, J18.9",308,308,0.0,0.0,0.0,0.0,5,0,3,0,0,0,True,Send query: Heart failure,None,0.0
+TC289,Surgery,44,F,I21.9,282,282,0.0,0.0,1236.75,0.0,3,0,1,0,1,0,False,Send query: Obesity,Missed diagnosis,0.0
+TC294,Discharge Summary,43,M,"J44.9, I50.9, F03.90, E03.9",192,192,0.0,0.0,3054.21,0.0,1,0,1,0,0,0,True,Send query: Heart failure,None,0.0
+TC295,Orthopedic,57,M,"E03.9, I10, E66.9, D64.9",,,0.0,0.0,0.0,0.294,3,0,1,0,1,0,False,Add the code: Deep vein thrombosis,Missed diagnosis,0.0
+TC300,SOAP / Chart / Progress Notes,54,F,"J44.9, E11.9, E87.0, E87.6, J18.9, J96.90",190,190,0.0,0.0,5870.11,0.0,4,0,3,0,0,0,True,Send query: Sepsis,None,0.0
+TC179,Consult - History and Phy.,55,F,"I48.91, I50.9, N40.0",310,293,-149.29,0.0,4195.08,0.0,3,1,1,1,0,0,False,Send query: Heart failure,Sex mismatch,-149.29

@@ -132,11 +132,21 @@ NO_DETAIL_WORDS = {"possible", "probable", "probably", "likely", "suspected", "p
                    "new", "the", "a", "an", "of", "and", "patient", "has", "with"}
 
 
+# ICD-10-CM codes the doctor typed into the note: "(E78.5)", "E11.9" or "- I10". They are not clinical
+# detail. (Only codes in brackets, with a dot or after a dash, so "vitamin B12" is left alone.)
+CODE_IN_TEXT = re.compile(r"\(\s*[A-Z][0-9][0-9A-Z](?:\.[0-9A-Z]{1,4})?\s*\)"
+                          r"|\b[A-Z][0-9][0-9A-Z]\.[0-9A-Z]{1,4}\b"
+                          r"|(?<=-\s)[A-Z][0-9][0-9A-Z]\b")
+
+
 def condition_snippet(condition, evidence):
     """Only the part of the sentence about this condition:
-    'Hypertension, hyperlipidemia, prior stroke' -> 'hyperlipidemia'."""
+    'Hypertension, hyperlipidemia, prior stroke' -> 'hyperlipidemia'.
+    Codes written in the note and the 'Plan:' after a diagnosis are left out:
+    'Hyperlipidemia (E78.5) Plan: continue atorvastatin' -> 'Hyperlipidemia'."""
     synonyms = CONDITIONS[condition][1]
-    for piece in re.split(r",|;|:|\s+-\s+", evidence):
+    evidence = CODE_IN_TEXT.sub("", evidence)
+    for piece in re.split(r",|;|:|\s+-\s+|\bplan\b", evidence, flags=re.IGNORECASE):
         piece = re.sub(r"^\s*\d+[.)]\s*", "", piece).strip(" .")     # drop "1." at the start
         if any(re.search(r"(?<![\w-])" + re.escape(syn) + r"(?![\w-])", piece.lower()) for syn in synonyms):
             return piece

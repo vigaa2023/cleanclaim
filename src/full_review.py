@@ -56,10 +56,13 @@ def full_review(note, claim, age=None, sex=None, codes=None, tokenizer=None, mod
     """Every finding for one note + claim (claim codes in order: principal first)."""
     principal, secondary = (claim[0], claim[1:]) if claim else ("", [])
     findings = []
+    upgrades = check_claim_specificity(note, claim, codes, tokenizer, model)
 
     # Day 2: diagnoses in the note but not on the claim
     for m in check_note_against_claim(note, claim, codes, tokenizer, model, inpatient):
         s = m["suggestion"]
+        if s is not None and s["code"] in [u["better_code"] for u in upgrades]:
+            continue        # same fix as a vague-code upgrade below (e.g. E11.9 -> E11.65): report it once
         if s is None:
             findings.append(item("Missed diagnosis", "MEDIUM", "", m["condition"],
                                  "Documented but not coded; no code suggested - needs a coder",
@@ -71,7 +74,7 @@ def full_review(note, claim, age=None, sex=None, codes=None, tokenizer=None, mod
                              m["evidence"], impact=impact, action="Add the code"))
 
     # Day 3: vague codes on the claim, when the note already has the detail
-    for u in check_claim_specificity(note, claim, codes, tokenizer, model):
+    for u in upgrades:
         impact = claim_impact(principal, secondary, added=[u["better_code"]], removed=[u["claim_code"]])
         findings.append(item("Vague code", "MEDIUM", u["claim_code"], f"{u['claim_code']} -> {u['better_code']}",
                              f"Replace with {u['better_code']} {u['better_description']}", u["evidence"],

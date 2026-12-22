@@ -101,12 +101,20 @@ def claim_impact(principal, secondary_codes, added=(), removed=()):
     before = [c for c in secondary_codes if c != principal]
     after = [c for c in before if c not in removed] + [c for c in added if c not in before]
 
-    drg_before, drg_after = drg_for(principal, before), drg_for(principal, after)
+    # If the PRINCIPAL diagnosis is denied (e.g. sepsis fails clinical validation), the payer
+    # re-sequences the claim: the next diagnosis becomes the principal (sepsis DRG 872 -> UTI DRG 690)
+    principal_after = principal
+    if principal in removed:
+        principal_after, after = (after[0], after[1:]) if after else (None, [])
+
+    drg_before = drg_for(principal, before)
+    drg_after = drg_for(principal_after, after) if principal_after else None
     drg_dollars = 0.0
     if drg_before and drg_after:
         drg_dollars = round((drg_after["weight"] - drg_before["weight"]) * BASE_RATE, 2)
 
-    raf_before, raf_after = raf([principal] + before), raf([principal] + after)
+    raf_before = raf([principal] + before)
+    raf_after = raf(([principal_after] if principal_after else []) + after)
     return {"drg_before": drg_before, "drg_after": drg_after, "drg_dollars": drg_dollars,
             "raf_before": raf_before, "raf_after": raf_after,
             "raf_change": round(raf_after - raf_before, 3),
@@ -141,3 +149,8 @@ if __name__ == "__main__":
     i = claim_impact(principal, secondary + ["J96.21"], removed=["J96.21"])
     print("\n  Day 4 risk: if the payer DENIES J96.21 in clinical validation")
     print(f"     DRG {i['drg_before']['drg']} -> {i['drg_after']['drg']}   = ${i['drg_dollars']:+,.0f} at risk per stay")
+
+    i = claim_impact("A41.9", ["N39.0", "I10"], removed=["A41.9"])
+    print("\n  Day 9 risk: if the payer DENIES sepsis (the PRINCIPAL), the UTI becomes the principal")
+    print(f"     DRG {i['drg_before']['drg']} {i['drg_before']['title']}")
+    print(f"       -> {i['drg_after']['drg']} {i['drg_after']['title']}   = ${i['drg_dollars']:+,.0f} at risk per stay")
